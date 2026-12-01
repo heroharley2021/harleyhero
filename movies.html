@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="app-version" content="2026-11-07"/><title>Harley's Movie Player</title><link rel="manifest" id="manifestLink"/><meta name="theme-color" id="metaTheme" content="#4c4cff"/><link rel="preconnect" href="https://fonts.googleapis.com" crossorigin/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="preconnect" href="https://v3-cinemeta.strem.io" crossorigin/><link rel="dns-prefetch" href="https://api.tvmaze.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"/><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="app-version" content="2026-12-01"/><title>Harley's Movie Player</title><link rel="manifest" id="manifestLink"/><meta name="theme-color" id="metaTheme" content="#4c4cff"/><link rel="preconnect" href="https://fonts.googleapis.com" crossorigin/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="preconnect" href="https://v3-cinemeta.strem.io" crossorigin/><link rel="dns-prefetch" href="https://api.tvmaze.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"/><style>
 :root {
 --accent: #4c4cff;
 --accent-rgb: 76, 76, 255;
@@ -1574,21 +1574,354 @@ font-weight: 600;
 content: ' ✓';
 float: right;
 }
-</style></head><body id="_body__"><noscript><div style="position:fixed; inset:0; background:#000; color:#fff; display:flex; align-items:center; justify-content:center; z-index:99999; text-align:center; padding:20px;">Harley's Movie Player needs JavaScript to run. Please enable it and reload.</div></noscript><div class="header" id="header"><div class="logo">Harley's Player</div><div class="header-buttons"><button id="settingsBtn" class="icon-btn" onclick="showSettingsModal()" title="Settings" aria-label="Settings"><span class="material-symbols-outlined">tune</span></button><button id="helpBtn" class="icon-btn" onclick="showHelpModal()" tabindex="2" title="How to use" aria-label="How to use and update log"><span class="material-symbols-outlined">help</span></button><button id="debugBtn" class="icon-btn" onclick="showDebugPanel()" style="display:none" title="Debug Console" aria-label="Debug console"><span class="material-symbols-outlined">bug_report</span></button><button id="btn" class="icon-btn" onclick="showModal()" tabindex="1" title="Search (Ctrl+K)" aria-label="Search" style="background-color: var(--accent); color: white; border: none; box-shadow: 0 5px 15px rgba(var(--accent-rgb), 0.7);"><span class="material-symbols-outlined">search</span></button></div></div><main id="home" class="home" aria-label="Home"><div class="home-viewbar" role="tablist" aria-label="Home view"><button class="home-viewtab active" data-hview="library">Library</button><button class="home-viewtab" data-hview="search">Search</button></div><section id="homeSearchSection" class="home-search" hidden><div class="search-squircle"><input type="text" id="homeSearchInput" placeholder="Search movies &amp; series…" aria-label="Search movies and series" autocomplete="off"><button class="search-go" aria-label="Search"><span class="material-symbols-outlined">search</span></button></div><div class="results-squircle" id="homeResultsPanel" hidden><div class="recent-row" id="homeRecentRow"></div><div id="homeResults" class="results-grid"></div></div></section><div id="homeRails"></div></main><div class="modal-overlay" id="yearPickerOverlay" role="dialog" aria-modal="true" aria-label="Select release year" style="z-index: 6000;"><div class="year-picker-modal"><h4>Select Release Year</h4><div class="year-toggle-group"><button class="year-toggle-btn active" data-type="single" onclick="setYearType('single')">Single</button><button class="year-toggle-btn" data-type="range" onclick="setYearType('range')">Range</button></div><div class="year-wheels-container"><div class="year-wheel-group"><span class="year-wheel-label" id="yearWheel1Label">Year</span><div class="year-scroll-container" id="yearWheel1" tabindex="0"><div style="height: 55px;"></div><div style="height: 55px;"></div></div></div><div class="year-wheel-group" id="yearWheel2Group" style="display: none;"><span class="year-wheel-label">To</span><div class="year-scroll-container" id="yearWheel2" tabindex="0"><div style="height: 55px;"></div><div style="height: 55px;"></div></div></div></div><div class="year-highlight-band"></div><div style="display: flex; gap: 10px; width: 100%; margin-top: 15px;"><button class="btn full-width" style="background: #333;" onclick="closeYearPicker(false)">Cancel</button><button class="btn full-width" onclick="closeYearPicker(true)">Apply</button></div></div></div><div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-label="Settings"><div class="modal-content" style="max-width: 700px;"><button class="close-btn" onclick="hideSettingsModal()">×</button><div class="modal-header"><h3 class="modal-title">Settings</h3></div><div class="modal-body"><div class="settings-shell"><div class="settings-tabs" role="tablist" aria-label="Settings sections"><button class="settings-tab active" data-panel="general" role="tab" aria-selected="true" onclick="switchSettingsTab('general')"><span class="material-symbols-outlined">tune</span><span>General</span></button><button class="settings-tab" data-panel="appearance" role="tab" aria-selected="false" onclick="switchSettingsTab('appearance')"><span class="material-symbols-outlined">palette</span><span>Appearance</span></button><button class="settings-tab" data-panel="home" role="tab" aria-selected="false" onclick="switchSettingsTab('home')"><span class="material-symbols-outlined">home</span><span>Home &amp; Rails</span></button><button class="settings-tab" data-panel="player" role="tab" aria-selected="false" onclick="switchSettingsTab('player')"><span class="material-symbols-outlined">play_circle</span><span>Player</span></button><button class="settings-tab" data-panel="data" role="tab" aria-selected="false" onclick="switchSettingsTab('data')"><span class="material-symbols-outlined">storage</span><span>Data &amp; Backup</span></button></div><div class="settings-panels"><div class="settings-panel active" data-panel="general"><div class="form-group"><label>Navigation Layout</label><select id="navLayoutSelect" onchange="saveNavLayout(this.value)" aria-label="Navigation layout"><option value="top">Top bar</option><option value="sidebar">Sidebar (great for TV)</option></select><small style="color:#8a8aa8; display:block; margin-top:6px;">Sidebar moves the buttons to a left rail — handy on TVs.</small></div><div class="form-group"><label>Debug Mode</label><select id="debugModeSelect" onchange="saveDebugSetting(this.value)"><option value="false">Disabled</option><option value="true">Enabled</option></select><small style="color:#8a8aa8; display:block; margin-top:6px;">Adds the Debug Console button to the header.</small></div></div><div class="settings-panel" data-panel="appearance"><div class="form-group"><label>Main Accent Color</label><div class="color-picker-row" id="mainColorRow"><div class="color-swatch" style="background: #4c4cff" onclick="setAccentColor('main', '#4c4cff', '76, 76, 255', this)"></div><div class="color-swatch" style="background: #00b894" onclick="setAccentColor('main', '#00b894', '0, 184, 148', this)"></div><div class="color-swatch" style="background: #ff4c4c" onclick="setAccentColor('main', '#ff4c4c', '255, 76, 76', this)"></div><div class="color-swatch" style="background: #ffaa00" onclick="setAccentColor('main', '#ffaa00', '255, 170, 0', this)"></div><div class="color-swatch" style="background: #e84393" onclick="setAccentColor('main', '#e84393', '232, 67, 147', this)"></div><div class="color-swatch active" style="background: #0984e3" onclick="setAccentColor('main', '#0984e3', '9, 132, 227', this)"></div><input type="color" class="color-input" id="mainColorCustom" value="#4c4cff" title="Custom color" aria-label="Custom main color" onchange="setAccentColor('main', this.value, hexToRgbStr(this.value), null)"/></div></div><div class="form-group"></div><div class="form-group"><label>Secondary Accent Color</label><div class="color-picker-row" id="secColorRow"><div class="color-swatch" style="background: #9b59b6" onclick="setAccentColor('sec', '#9b59b6', '155, 89, 182', this)"></div><div class="color-swatch active" style="background: #6c5ce7" onclick="setAccentColor('sec', '#6c5ce7', '108, 92, 231', this)"></div><div class="color-swatch" style="background: #00cec9" onclick="setAccentColor('sec', '#00cec9', '0, 206, 201', this)"></div><div class="color-swatch" style="background: #fab1a0" onclick="setAccentColor('sec', '#fab1a0', '250, 177, 160', this)"></div><div class="color-swatch" style="background: #fdcb6e" onclick="setAccentColor('sec', '#fdcb6e', '253, 203, 110', this)"></div><div class="color-swatch" style="background: #ff7675" onclick="setAccentColor('sec', '#ff7675', '255, 118, 117', this)"></div><input type="color" class="color-input" id="secColorCustom" value="#9b59b6" title="Custom color" aria-label="Custom secondary color" onchange="setAccentColor('sec', this.value, hexToRgbStr(this.value), null)"/></div></div><div class="form-group"></div></div><div class="settings-panel" data-panel="home"><div class="form-group"><label>Home Rails <small style="color:#8a8aa8; font-weight:400;">— choose which rows appear on your home screen</small></label><div class="checkbox-group"><label class="checkbox-label"><input type="checkbox" id="chkRailContinue" onchange="saveRailPref('continueWatching', this.checked)" checked> Continue Watching</label><label class="checkbox-label"><input type="checkbox" id="chkRailFavorites" onchange="saveRailPref('favorites', this.checked)" checked> Favorites</label><label class="checkbox-label"><input type="checkbox" id="chkRailWatched" onchange="saveRailPref('watched', this.checked)" checked> Watched</label><label class="checkbox-label"><input type="checkbox" id="chkRailNewMovies" onchange="saveRailPref('newMovies', this.checked)" checked> New Movies</label><label class="checkbox-label"><input type="checkbox" id="chkRailNewSeries" onchange="saveRailPref('newSeries', this.checked)" checked> New Series</label><label class="checkbox-label"><input type="checkbox" id="chkRailTrendingMovies" onchange="saveRailPref('trendingMovies', this.checked)" checked> Trending Movies</label><label class="checkbox-label"><input type="checkbox" id="chkRailTrendingSeries" onchange="saveRailPref('trendingSeries', this.checked)" checked> Trending Series</label></div></div><div class="form-group"><label>Featured Rotation <small style="color:#8a8aa8; font-weight:400;">— how often the top banner pick changes</small></label><select id="heroIntervalSelect" onchange="saveHeroInterval(this.value)" aria-label="Featured rotation"><option value="2">Every 2 hours</option><option value="4">Every 4 hours</option><option value="8">Every 8 hours</option><option value="24">Daily</option><option value="48">Every 2 days</option><option value="168">Weekly</option></select></div></div><div class="settings-panel" data-panel="player"><div class="form-group"><label>Default Video Source</label><select id="defaultSourceSelect" onchange="saveDefaultSource(this.value)"><option value="vidsrc">VidSrc (Primary)</option><option value="2embed">2Embed (Backup)</option></select></div><div class="form-group"><label>Hover Preview <small style="color:#8a8aa8; font-weight:400;">— what shows when you hover a card</small></label><select id="hoverPreviewSelect" onchange="saveHoverPreviewSetting(this.value)" aria-label="Hover preview style"><option value="trailer">Trailer (autoplay)</option><option value="backdrop">Backdrop image</option><option value="poster">Poster image</option></select></div><div class="form-group"><label>Autoplay Next Episode <small style="color:#8a8aa8; font-weight:400;">(experimental)</small></label><select id="autoNextSelect" onchange="saveAutoNextSetting(this.value)" aria-label="Autoplay next episode"><option value="false">Disabled</option><option value="true">Enabled — estimates episode end from its runtime</option></select></div></div><div class="settings-panel" data-panel="data"><div class="form-group"><label>Move to another device</label><button class="btn full-width" onclick="copyBackupCode()"><span class="material-symbols-outlined">content_copy</span> Copy Backup Code</button><textarea id="backupCodeIn" class="share-textarea" placeholder="Paste a backup code here…" aria-label="Paste backup code" style="margin-top:10px;"></textarea><button class="btn full-width" style="margin-top:8px; background:#333;" onclick="importBackupCode()"><span class="material-symbols-outlined">cloud_download</span> Import Backup Code</button><div id="backupCodeOut" class="char-count"></div></div><div class="form-group"><label>Files</label><button class="btn full-width" style="background: #333;" onclick="showDataModal()"><span class="material-symbols-outlined">storage</span> Backup &amp; Restore (files)</button></div><div class="form-group"><label>Clear Data</label><button class="btn full-width danger" onclick="askClearSearchHistory()"><span class="material-symbols-outlined">delete_sweep</span> Clear Search History</button></div></div></div></div></div></div></div><div class="modal-overlay" id="shortcutsModal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="modal-content" style="max-width: 400px;"><button class="close-btn" onclick="hideShortcutsModal()">×</button><div class="modal-header"><h3 class="modal-title">Keyboard Shortcuts</h3></div><div class="modal-body"><div class="shortcut-item"><span class="shortcut-desc">Open Search</span><span class="shortcut-key">Ctrl + K</span></div><div class="shortcut-item"><span class="shortcut-desc">Open Search (Alternative)</span><span class="shortcut-key">/</span></div><div class="shortcut-item"><span class="shortcut-desc">View this Cheat Sheet</span><span class="shortcut-key">?</span></div><div class="shortcut-item"><span class="shortcut-desc">Navigate (D-Pad/Arrows)</span><span class="shortcut-key">↑ ↓ ← →</span></div><div class="shortcut-item"><span class="shortcut-desc">Select/Click Focused Item</span><span class="shortcut-key">Enter</span></div><div class="shortcut-item"><span class="shortcut-desc">Go Back / Close Modal</span><span class="shortcut-key">Esc / Backspace</span></div></div></div></div><div class="modal-overlay" id="dataModal" role="dialog" aria-modal="true" aria-label="Data management"><div class="modal-content" style="max-width: 700px;"><button class="close-btn" onclick="hideDataModal()">×</button><div class="modal-header"><h3 class="modal-title">Data Management</h3></div><div class="modal-body"><div class="data-grid"><div class="form-group"><label>Export Data</label><p style="font-size: 12px; color: #a2a2b5; margin-bottom: 10px;">Select what you want to include in your backup file.</p><div class="checkbox-group"><label class="checkbox-label"><input type="checkbox" id="expSettings" checked> Settings</label><label class="checkbox-label"><input type="checkbox" id="expFavorites" checked> Favorites</label><label class="checkbox-label"><input type="checkbox" id="expHistory" checked> Watch History</label><label class="checkbox-label"><input type="checkbox" id="expContinue" checked> Continue Watching</label><label class="checkbox-label"><input type="checkbox" id="expWatched" checked> Watched Episodes</label><label class="checkbox-label"><input type="checkbox" id="expWatchedMovies" checked> Watched Movies</label><label class="checkbox-label"><input type="checkbox" id="expSearches" checked> Search History</label></div><button class="btn full-width" onclick="exportData()" style="margin-top: 15px;"><span class="material-symbols-outlined">download</span> Export to File
+</style>
+<script>
+window.HARLEY_API_BASE = "https://harleymvplayer.duckdns.org:2013/";
+</script>
+</head><body id="_body__">
+<script>
+(function () {
+  "use strict";
+
+  var API_BASE = (window.HARLEY_API_BASE || "").replace(/\/+$/, "");
+  var TOKEN_KEY = "harleyToken";
+
+  var H = {
+    apiBase: API_BASE,
+    authed: false,
+    user: null,
+    config: { setupRequired: false, discordEnabled: false }
+  };
+  window.HARLEY = H;
+
+  /* ---------- absorb OAuth redirect (#harley_token=… / #harley_error=…) ---------- */
+  (function absorbRedirect() {
+    var h = location.hash || "";
+    var m = h.match(/^#harley_token=([A-Za-z0-9_\-]+)/);
+    if (m) {
+      try { localStorage.setItem(TOKEN_KEY, m[1]); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
+    var em = h.match(/^#harley_error=([^&]+)/);
+    if (em) {
+      H.redirectError = decodeURIComponent(em[1]);
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
+  })();
+
+  function getToken() {
+    try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; }
+  }
+
+  /* ---------- sync request: guarantees data is ready before the app boots ---------- */
+  function syncGet(path) {
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", API_BASE + path, false);
+      xhr.setRequestHeader("X-Harley-Client", "web");
+      var t = getToken();
+      if (t) xhr.setRequestHeader("Authorization", "Bearer " + t);
+      xhr.send(null);
+      if (xhr.status === 200) {
+        return { ok: true, data: JSON.parse(xhr.responseText) };
+      }
+      return { ok: false, status: xhr.status };
+    } catch (e) {
+      return { ok: false, status: 0 };
+    }
+  }
+
+  /* ---------- async API client ---------- */
+  H.api = function (path, opts) {
+    opts = opts || {};
+    var headers = { "X-Harley-Client": "web" };
+    var body = opts.body;
+    if (body !== undefined && typeof body !== "string") {
+      body = JSON.stringify(body);
+      headers["Content-Type"] = "application/json";
+    }
+    var t = getToken();
+    if (t) headers["Authorization"] = "Bearer " + t;
+    return fetch(API_BASE + path, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: body,
+      credentials: API_BASE ? "include" : "same-origin"
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) {
+          var err = new Error(data && data.error ? data.error : "Request failed (" + res.status + ")");
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      });
+    });
+  };
+
+  /* ---------- server-backed store (drop-in replacement for localStorage) ---------- */
+  var memory = {};
+  var dirty = {};
+  var flushTimer = null;
+
+  function flush() {
+    flushTimer = null;
+    var updates = dirty;
+    dirty = {};
+    var keys = Object.keys(updates);
+    if (!keys.length) return;
+    H.api("/api/data", { method: "PUT", body: { updates: updates } }).catch(function () {
+      keys.forEach(function (k) { dirty[k] = updates[k]; });
+    });
+  }
+  function scheduleFlush() {
+    if (flushTimer) return;
+    flushTimer = setTimeout(flush, 1200);
+  }
+
+  var STORE = {
+    get: function (k, fb) { return (k in memory) ? memory[k] : fb; },
+    getJSON: function (k, fb) {
+      try {
+        var v = (k in memory) ? memory[k] : null;
+        return v === null ? fb : JSON.parse(v);
+      } catch (e) { return fb; }
+    },
+    set: function (k, v) { memory[k] = String(v); dirty[k] = String(v); scheduleFlush(); return true; },
+    setJSON: function (k, v) { return STORE.set(k, JSON.stringify(v)); },
+    remove: function (k) { delete memory[k]; dirty[k] = ""; scheduleFlush(); return true; },
+    flushNow: flush
+  };
+  window.HARLEY_STORE = STORE;
+
+  /* ---------- one-time migration: move this browser's old local data into the account ---------- */
+  function migrateLegacy() {
+    if (Object.keys(memory).length) return;
+    var legacy = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k === TOKEN_KEY) continue;
+        var v = localStorage.getItem(k);
+        if (typeof v !== "string" || v.length > 524288) continue;
+        legacy[k] = v;
+      }
+    } catch (e) {}
+    var keys = Object.keys(legacy);
+    if (!keys.length) return;
+    keys.forEach(function (k) { memory[k] = legacy[k]; });
+    H.api("/api/data", { method: "PUT", body: { updates: legacy } }).then(function () {
+      keys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      if (window.showToast) showToast("Imported your local library into your account", "success", 4000);
+    }).catch(function () {});
+  }
+
+  /* ---------- boot: session check + data hydration (synchronous) ---------- */
+  var cfg = syncGet("/api/config");
+  if (cfg.ok && cfg.data) H.config = cfg.data;
+
+  var sess = syncGet("/api/auth/session");
+  if (sess.ok && sess.data) {
+    H.authed = true;
+    H.user = sess.data.user;
+    var dat = syncGet("/api/data");
+    if (dat.ok && dat.data && dat.data.data) {
+      var d = dat.data.data;
+      for (var key in d) {
+        if (Object.prototype.hasOwnProperty.call(d, key)) memory[key] = d[key];
+      }
+    }
+    try { sessionStorage.setItem("lastActiveMs", String(Date.now())); } catch (e) {}
+    migrateLegacy();
+  }
+
+  /* ---------- login modal logic ---------- */
+  function $(id) { return document.getElementById(id); }
+
+  function applyConfig() {
+    var head = $("loginHeading");
+    var btn = $("loginBtn");
+    var dc = $("discordBtn");
+
+    if (H.config.setupRequired) {
+      if (head) head.textContent = "Claim your server";
+      if (btn) btn.textContent = "Create owner account";
+    }
+    if (dc && H.config.discordEnabled) {
+      dc.style.display = "block";
+      dc.href = API_BASE + "/api/auth/discord/start";
+    }
+    // ?invite=HLX-… deep link from a friend
+    try {
+      var q = new URLSearchParams(location.search);
+      var inv = q.get("invite");
+      if (inv && $("redeemCode")) {
+        $("redeemCode").value = inv;
+        H.toggleRedeem(true);
+      }
+    } catch (e) {}
+    if (H.redirectError && $("pwderror")) {
+      $("pwderror").textContent = H.redirectError;
+    }
+  }
+  function onDom(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+  onDom(applyConfig);
+
+  H.toggleRedeem = function (forceOn) {
+    var loginFields = $("loginFields");
+    var redeemFields = $("redeemFields");
+    if (!loginFields || !redeemFields) return;
+    var showingLogin = loginFields.style.display !== "none";
+    var turnOn = typeof forceOn === "boolean" ? forceOn : showingLogin;
+    loginFields.style.display = turnOn ? "none" : "block";
+    redeemFields.style.display = turnOn ? "block" : "none";
+    $("redeemToggle").style.display = turnOn ? "none" : "block";
+    $("loginToggle").style.display = turnOn ? "block" : "none";
+    var err = $("pwderror");
+    if (err) err.textContent = "";
+  };
+
+  /* Switch the modal from "Unlock" back to a full username+password login. */
+  H.enterLoginMode = function () {
+    var head = $("loginHeading");
+    var btn = $("loginBtn");
+    var userField = $("loginUser");
+    if (head) head.textContent = "Welcome back";
+    if (btn) btn.textContent = "Sign In";
+    if (userField) userField.style.display = "";
+  };
+
+  /* Lock the modal into password-only "Unlock" mode (session still valid). */
+  H.enterUnlockMode = function () {
+    var head = $("loginHeading");
+    var btn = $("loginBtn");
+    var userField = $("loginUser");
+    if (head) head.textContent = "Still there?";
+    if (btn) btn.textContent = "Unlock";
+    if (userField) userField.style.display = "none";
+  };
+
+  function setBusy(b) {
+    ["loginBtn", "redeemBtn"].forEach(function (id) {
+      var el = $(id);
+      if (el) { el.disabled = b; el.style.opacity = b ? "0.5" : ""; }
+    });
+  }
+
+  H.loginSubmit = function () {
+    var err = $("pwderror");
+    if (err) err.textContent = "";
+    var pw = (($("pwdinput") || {}).value || "").trim();
+    var user = (($("loginUser") || {}).value || "").trim();
+    if (!pw) { if (err) err.textContent = "Enter your password."; return Promise.resolve(); }
+
+    setBusy(true);
+    var call;
+    if (H.authed) {
+      call = H.api("/api/auth/unlock", { method: "POST", body: { password: pw } });
+    } else if (H.config.setupRequired) {
+      if (!user) { setBusy(false); if (err) err.textContent = "Choose a username."; return Promise.resolve(); }
+      call = H.api("/api/setup", { method: "POST", body: { username: user, password: pw } });
+    } else {
+      if (!user) { setBusy(false); if (err) err.textContent = "Enter your username."; return Promise.resolve(); }
+      call = H.api("/api/auth/login", { method: "POST", body: { username: user, password: pw } });
+    }
+    return call.then(function (data) {
+      try { sessionStorage.setItem("passwordAuth", "1"); } catch (e) {}
+      if (H.authed) {
+        var modal = $("pwdmodal");
+        if (modal) modal.style.display = "none";
+        if (window.showToast) showToast("Welcome back", "success");
+        return;
+      }
+      if (data && data.token) {
+        try { localStorage.setItem(TOKEN_KEY, data.token); } catch (e) {}
+      }
+      setTimeout(function () { location.reload(); }, 300);
+    }).catch(function (e) {
+      if (H.authed && e.status === 401) {
+        // The trusted-device session no longer exists on the server:
+        // fall back to a full username + password login.
+        H.authed = false;
+        H.enterLoginMode();
+        setBusy(false);
+        if (err) err.textContent = "Session expired — please sign in again.";
+        return;
+      }
+      setBusy(false);
+      if (err) err.textContent = e.message || "Sign-in failed.";
+    });
+  };
+
+  H.redeemSubmit = function () {
+    var err = $("pwderror");
+    if (err) err.textContent = "";
+    var code = (($("redeemCode") || {}).value || "").trim();
+    var user = (($("redeemUser") || {}).value || "").trim();
+    var pw = (($("redeemPass") || {}).value || "").trim();
+    if (!code || !user || !pw) {
+      if (err) err.textContent = "Fill in the invite code, a username and a password.";
+      return Promise.resolve();
+    }
+    setBusy(true);
+    return H.api("/api/auth/redeem", { method: "POST", body: { code: code, username: user, password: pw } })
+      .then(function (data) {
+        if (data && data.token) {
+          try { localStorage.setItem(TOKEN_KEY, data.token); } catch (e) {}
+        }
+        setTimeout(function () { location.reload(); }, 300);
+      })
+      .catch(function (e) {
+        setBusy(false);
+        if (err) err.textContent = e.message || "Could not redeem this invite code.";
+      });
+  };
+
+  H.logout = function (scope) {
+    return H.api("/api/auth/logout?scope=" + (scope === "everywhere" ? "everywhere" : "device"), { method: "POST" })
+      .catch(function () {})
+      .then(function () {
+        try {
+          localStorage.removeItem(TOKEN_KEY);
+          sessionStorage.removeItem("passwordAuth");
+        } catch (e) {}
+      });
+  };
+
+  H.logoutAndLeave = function (scope) {
+    H.logout(scope).then(function () {
+      if (API_BASE) location.reload();
+      else location.href = "/";
+    });
+  };
+
+  H.expireSession = function () {
+    // UI-level lock only: the trusted-device session stays valid on the
+    // server, so unlocking just re-verifies the password. If the session
+    // turns out to be dead, unlock falls back to a full login.
+    try { sessionStorage.removeItem("passwordAuth"); } catch (e) {}
+    H.enterUnlockMode();
+    var modal = $("pwdmodal");
+    if (modal) {
+      modal.style.display = "flex";
+      setTimeout(function () { var i = $("pwdinput"); if (i) i.focus(); }, 300);
+    }
+    if (window.showToast) showToast("Session locked — enter your password to continue", "error", 5000);
+  };
+})();
+</script><noscript><div style="position:fixed; inset:0; background:#000; color:#fff; display:flex; align-items:center; justify-content:center; z-index:99999; text-align:center; padding:20px;">Harley's Movie Player needs JavaScript to run. Please enable it and reload.</div></noscript><div class="header" id="header"><div class="logo">Harley's Player</div><div class="header-buttons"><button id="accountBtn" class="icon-btn" onclick="showAccountModal()" title="Account" aria-label="Account"><span class="material-symbols-outlined">account_circle</span></button><button id="settingsBtn" class="icon-btn" onclick="showSettingsModal()" title="Settings" aria-label="Settings"><span class="material-symbols-outlined">tune</span></button><button id="helpBtn" class="icon-btn" onclick="showHelpModal()" tabindex="2" title="How to use" aria-label="How to use and update log"><span class="material-symbols-outlined">help</span></button><button id="debugBtn" class="icon-btn" onclick="showDebugPanel()" style="display:none" title="Debug Console" aria-label="Debug console"><span class="material-symbols-outlined">bug_report</span></button><button id="btn" class="icon-btn" onclick="showModal()" tabindex="1" title="Search (Ctrl+K)" aria-label="Search" style="background-color: var(--accent); color: white; border: none; box-shadow: 0 5px 15px rgba(var(--accent-rgb), 0.7);"><span class="material-symbols-outlined">search</span></button></div></div><main id="home" class="home" aria-label="Home"><div class="home-viewbar" role="tablist" aria-label="Home view"><button class="home-viewtab active" data-hview="library">Library</button><button class="home-viewtab" data-hview="search">Search</button></div><section id="homeSearchSection" class="home-search" hidden><div class="search-squircle"><input type="text" id="homeSearchInput" placeholder="Search movies &amp; series…" aria-label="Search movies and series" autocomplete="off"><button class="search-go" aria-label="Search"><span class="material-symbols-outlined">search</span></button></div><div class="results-squircle" id="homeResultsPanel" hidden><div class="recent-row" id="homeRecentRow"></div><div id="homeResults" class="results-grid"></div></div></section><div id="homeRails"></div></main><div class="modal-overlay" id="yearPickerOverlay" role="dialog" aria-modal="true" aria-label="Select release year" style="z-index: 6000;"><div class="year-picker-modal"><h4>Select Release Year</h4><div class="year-toggle-group"><button class="year-toggle-btn active" data-type="single" onclick="setYearType('single')">Single</button><button class="year-toggle-btn" data-type="range" onclick="setYearType('range')">Range</button></div><div class="year-wheels-container"><div class="year-wheel-group"><span class="year-wheel-label" id="yearWheel1Label">Year</span><div class="year-scroll-container" id="yearWheel1" tabindex="0"><div style="height: 55px;"></div><div style="height: 55px;"></div></div></div><div class="year-wheel-group" id="yearWheel2Group" style="display: none;"><span class="year-wheel-label">To</span><div class="year-scroll-container" id="yearWheel2" tabindex="0"><div style="height: 55px;"></div><div style="height: 55px;"></div></div></div></div><div class="year-highlight-band"></div><div style="display: flex; gap: 10px; width: 100%; margin-top: 15px;"><button class="btn full-width" style="background: #333;" onclick="closeYearPicker(false)">Cancel</button><button class="btn full-width" onclick="closeYearPicker(true)">Apply</button></div></div></div><div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-label="Settings"><div class="modal-content" style="max-width: 700px;"><button class="close-btn" onclick="hideSettingsModal()">×</button><div class="modal-header"><h3 class="modal-title">Settings</h3></div><div class="modal-body"><div class="settings-shell"><div class="settings-tabs" role="tablist" aria-label="Settings sections"><button class="settings-tab active" data-panel="general" role="tab" aria-selected="true" onclick="switchSettingsTab('general')"><span class="material-symbols-outlined">tune</span><span>General</span></button><button class="settings-tab" data-panel="appearance" role="tab" aria-selected="false" onclick="switchSettingsTab('appearance')"><span class="material-symbols-outlined">palette</span><span>Appearance</span></button><button class="settings-tab" data-panel="home" role="tab" aria-selected="false" onclick="switchSettingsTab('home')"><span class="material-symbols-outlined">home</span><span>Home &amp; Rails</span></button><button class="settings-tab" data-panel="player" role="tab" aria-selected="false" onclick="switchSettingsTab('player')"><span class="material-symbols-outlined">play_circle</span><span>Player</span></button><button class="settings-tab" data-panel="data" role="tab" aria-selected="false" onclick="switchSettingsTab('data')"><span class="material-symbols-outlined">storage</span><span>Data &amp; Backup</span></button></div><div class="settings-panels"><div class="settings-panel active" data-panel="general"><div class="form-group"><label>Navigation Layout</label><select id="navLayoutSelect" onchange="saveNavLayout(this.value)" aria-label="Navigation layout"><option value="top">Top bar</option><option value="sidebar">Sidebar (great for TV)</option></select><small style="color:#8a8aa8; display:block; margin-top:6px;">Sidebar moves the buttons to a left rail — handy on TVs.</small></div><div class="form-group"><label>Debug Mode</label><select id="debugModeSelect" onchange="saveDebugSetting(this.value)"><option value="false">Disabled</option><option value="true">Enabled</option></select><small style="color:#8a8aa8; display:block; margin-top:6px;">Adds the Debug Console button to the header.</small></div></div><div class="settings-panel" data-panel="appearance"><div class="form-group"><label>Main Accent Color</label><div class="color-picker-row" id="mainColorRow"><div class="color-swatch" style="background: #4c4cff" onclick="setAccentColor('main', '#4c4cff', '76, 76, 255', this)"></div><div class="color-swatch" style="background: #00b894" onclick="setAccentColor('main', '#00b894', '0, 184, 148', this)"></div><div class="color-swatch" style="background: #ff4c4c" onclick="setAccentColor('main', '#ff4c4c', '255, 76, 76', this)"></div><div class="color-swatch" style="background: #ffaa00" onclick="setAccentColor('main', '#ffaa00', '255, 170, 0', this)"></div><div class="color-swatch" style="background: #e84393" onclick="setAccentColor('main', '#e84393', '232, 67, 147', this)"></div><div class="color-swatch active" style="background: #0984e3" onclick="setAccentColor('main', '#0984e3', '9, 132, 227', this)"></div><input type="color" class="color-input" id="mainColorCustom" value="#4c4cff" title="Custom color" aria-label="Custom main color" onchange="setAccentColor('main', this.value, hexToRgbStr(this.value), null)"/></div></div><div class="form-group"></div><div class="form-group"><label>Secondary Accent Color</label><div class="color-picker-row" id="secColorRow"><div class="color-swatch" style="background: #9b59b6" onclick="setAccentColor('sec', '#9b59b6', '155, 89, 182', this)"></div><div class="color-swatch active" style="background: #6c5ce7" onclick="setAccentColor('sec', '#6c5ce7', '108, 92, 231', this)"></div><div class="color-swatch" style="background: #00cec9" onclick="setAccentColor('sec', '#00cec9', '0, 206, 201', this)"></div><div class="color-swatch" style="background: #fab1a0" onclick="setAccentColor('sec', '#fab1a0', '250, 177, 160', this)"></div><div class="color-swatch" style="background: #fdcb6e" onclick="setAccentColor('sec', '#fdcb6e', '253, 203, 110', this)"></div><div class="color-swatch" style="background: #ff7675" onclick="setAccentColor('sec', '#ff7675', '255, 118, 117', this)"></div><input type="color" class="color-input" id="secColorCustom" value="#9b59b6" title="Custom color" aria-label="Custom secondary color" onchange="setAccentColor('sec', this.value, hexToRgbStr(this.value), null)"/></div></div><div class="form-group"></div></div><div class="settings-panel" data-panel="home"><div class="form-group"><label>Home Rails <small style="color:#8a8aa8; font-weight:400;">— choose which rows appear on your home screen</small></label><div class="checkbox-group"><label class="checkbox-label"><input type="checkbox" id="chkRailContinue" onchange="saveRailPref('continueWatching', this.checked)" checked> Continue Watching</label><label class="checkbox-label"><input type="checkbox" id="chkRailFavorites" onchange="saveRailPref('favorites', this.checked)" checked> Favorites</label><label class="checkbox-label"><input type="checkbox" id="chkRailWatched" onchange="saveRailPref('watched', this.checked)" checked> Watched</label><label class="checkbox-label"><input type="checkbox" id="chkRailNewMovies" onchange="saveRailPref('newMovies', this.checked)" checked> New Movies</label><label class="checkbox-label"><input type="checkbox" id="chkRailNewSeries" onchange="saveRailPref('newSeries', this.checked)" checked> New Series</label><label class="checkbox-label"><input type="checkbox" id="chkRailTrendingMovies" onchange="saveRailPref('trendingMovies', this.checked)" checked> Trending Movies</label><label class="checkbox-label"><input type="checkbox" id="chkRailTrendingSeries" onchange="saveRailPref('trendingSeries', this.checked)" checked> Trending Series</label></div></div><div class="form-group"><label>Featured Rotation <small style="color:#8a8aa8; font-weight:400;">— how often the top banner pick changes</small></label><select id="heroIntervalSelect" onchange="saveHeroInterval(this.value)" aria-label="Featured rotation"><option value="2">Every 2 hours</option><option value="4">Every 4 hours</option><option value="8">Every 8 hours</option><option value="24">Daily</option><option value="48">Every 2 days</option><option value="168">Weekly</option></select></div></div><div class="settings-panel" data-panel="player"><div class="form-group"><label>Default Video Source</label><select id="defaultSourceSelect" onchange="saveDefaultSource(this.value)"><option value="vidsrc">VidSrc (Primary)</option><option value="2embed">2Embed (Backup)</option></select></div><div class="form-group"><label>Hover Preview <small style="color:#8a8aa8; font-weight:400;">— what shows when you hover a card</small></label><select id="hoverPreviewSelect" onchange="saveHoverPreviewSetting(this.value)" aria-label="Hover preview style"><option value="trailer">Trailer (autoplay)</option><option value="backdrop">Backdrop image</option><option value="poster">Poster image</option></select></div><div class="form-group"><label>Autoplay Next Episode <small style="color:#8a8aa8; font-weight:400;">(experimental)</small></label><select id="autoNextSelect" onchange="saveAutoNextSetting(this.value)" aria-label="Autoplay next episode"><option value="false">Disabled</option><option value="true">Enabled — estimates episode end from its runtime</option></select></div></div><div class="settings-panel" data-panel="data"><div class="form-group"><label>Move to another device</label><button class="btn full-width" onclick="copyBackupCode()"><span class="material-symbols-outlined">content_copy</span> Copy Backup Code</button><textarea id="backupCodeIn" class="share-textarea" placeholder="Paste a backup code here…" aria-label="Paste backup code" style="margin-top:10px;"></textarea><button class="btn full-width" style="margin-top:8px; background:#333;" onclick="importBackupCode()"><span class="material-symbols-outlined">cloud_download</span> Import Backup Code</button><div id="backupCodeOut" class="char-count"></div></div><div class="form-group"><label>Files</label><button class="btn full-width" style="background: #333;" onclick="showDataModal()"><span class="material-symbols-outlined">storage</span> Backup &amp; Restore (files)</button></div><div class="form-group"><label>Clear Data</label><button class="btn full-width danger" onclick="askClearSearchHistory()"><span class="material-symbols-outlined">delete_sweep</span> Clear Search History</button></div></div></div></div></div></div></div><div class="modal-overlay" id="shortcutsModal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="modal-content" style="max-width: 400px;"><button class="close-btn" onclick="hideShortcutsModal()">×</button><div class="modal-header"><h3 class="modal-title">Keyboard Shortcuts</h3></div><div class="modal-body"><div class="shortcut-item"><span class="shortcut-desc">Open Search</span><span class="shortcut-key">Ctrl + K</span></div><div class="shortcut-item"><span class="shortcut-desc">Open Search (Alternative)</span><span class="shortcut-key">/</span></div><div class="shortcut-item"><span class="shortcut-desc">View this Cheat Sheet</span><span class="shortcut-key">?</span></div><div class="shortcut-item"><span class="shortcut-desc">Navigate (D-Pad/Arrows)</span><span class="shortcut-key">↑ ↓ ← →</span></div><div class="shortcut-item"><span class="shortcut-desc">Select/Click Focused Item</span><span class="shortcut-key">Enter</span></div><div class="shortcut-item"><span class="shortcut-desc">Go Back / Close Modal</span><span class="shortcut-key">Esc / Backspace</span></div></div></div></div><div class="modal-overlay" id="dataModal" role="dialog" aria-modal="true" aria-label="Data management"><div class="modal-content" style="max-width: 700px;"><button class="close-btn" onclick="hideDataModal()">×</button><div class="modal-header"><h3 class="modal-title">Data Management</h3></div><div class="modal-body"><div class="data-grid"><div class="form-group"><label>Export Data</label><p style="font-size: 12px; color: #a2a2b5; margin-bottom: 10px;">Select what you want to include in your backup file.</p><div class="checkbox-group"><label class="checkbox-label"><input type="checkbox" id="expSettings" checked> Settings</label><label class="checkbox-label"><input type="checkbox" id="expFavorites" checked> Favorites</label><label class="checkbox-label"><input type="checkbox" id="expHistory" checked> Watch History</label><label class="checkbox-label"><input type="checkbox" id="expContinue" checked> Continue Watching</label><label class="checkbox-label"><input type="checkbox" id="expWatched" checked> Watched Episodes</label><label class="checkbox-label"><input type="checkbox" id="expWatchedMovies" checked> Watched Movies</label><label class="checkbox-label"><input type="checkbox" id="expSearches" checked> Search History</label></div><button class="btn full-width" onclick="exportData()" style="margin-top: 15px;"><span class="material-symbols-outlined">download</span> Export to File
 </button></div><div class="form-group"><label>Import Data</label><p style="font-size: 12px; color: #a2a2b5; margin-bottom: 10px;">Upload a backup file to restore your data. Legacy formats supported.</p><input type="file" id="importDataInput" accept=".json" style="display: none" onchange="handleFileSelect(event)"><button class="btn full-width" onclick="document.getElementById('importDataInput').click()" style="background: #333;"><span class="material-symbols-outlined">upload</span> Select Backup File
 </button><div id="importPreview" style="display: none; margin-top: 15px;"><p style="font-size: 13px; margin-bottom: 10px; color: var(--accent);">File loaded. Select what to import:</p><div id="importCheckboxes" class="checkbox-group"></div><button class="btn full-width" onclick="executeImport()" style="margin-top: 15px;"><span class="material-symbols-outlined">check_circle</span> Import Selected
-</button></div></div></div><div class="cache-meter"><div class="cache-meter-bar" id="offlineMeterBar"></div></div><p class="cache-note" id="offlineMeterNote">Offline cache: —</p></div></div></div><div class="pwd-modal" id="pwdmodal" role="dialog" aria-modal="true" aria-label="Sign in" style="z-index: 99999;"><div class="pwd-content"><h3>Welcome Back</h3><input type="password" id="pwdinput" placeholder="Enter Password" onkeydown="if(event.key==='Enter') checkPwd()" aria-label="Password"/><button class="btn full-width" onclick="checkPwd()">Sign In</button><p class="error-msg" id="pwderror"></p></div></div><div class="modal-overlay" id="disclaimerOverlay" role="dialog" aria-modal="true" aria-label="Terms of service"><div class="disclaimer"><h2 id="disclaimerTitle">Terms of Service & Disclaimer</h2><p><strong>Last Updated: 12 September 2026</strong></p><h3>1. No Hosted Content</h3><p>Harley's Movie Player is strictly a digital search and aggregation tool. We do not host, upload, store, or stream any video content on our servers. All media data, images, and video embeds are fetched dynamically from third-party APIs (such as Stremio, TVMaze, VidSrc, and 2Embed). We have no control over and are not responsible for the legality, accuracy, or copyright compliance of these external sources.</p><h3>2. Zero Liability</h3><p>By using this application, you agree that the creator ("Heroharley") and affiliates are completely immune from any legal action, claims, or damages. We are not liable for any data breaches, malware, or unwanted advertisements originating from third-party embeds. You assume all risk and responsibility for the use of this service.</p><h3>3. User Responsibility & Security</h3><p>It is your sole responsibility to comply with your local copyright and intellectual property laws. We strongly recommend using an adblocker and a VPN for enhanced security and privacy while streaming content from the internet.</p><h3>4. Irrevocable Acceptance</h3><p>By clicking "I Agree & Continue", your acceptance of these terms is permanently recorded on this device. You cannot un-accept these terms through the application. If you do not agree with any part of this agreement, you must close this page and cease use of the application immediately.</p><h6><strong>Made by Heroharley. Since 3 June 2025</strong></h6><button class="btn full-width" onclick="acceptDisclaimer()" style="margin-top: 20px;">I Agree & Continue</button></div></div><div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-label="Confirmation"><div class="disclaimer" style="width: 400px; text-align: center;"><h2 id="confirmTitle" style="color: #ff4c4c; border: none;">⚠️ Are You Sure?</h2><p id="confirmMsg">This cannot be undone.</p><div style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;"><button class="btn" onclick="closeConfirmModal()" style="background: #333;">Cancel</button><button class="btn danger" id="confirmOkBtn" onclick="runConfirm()">Confirm</button></div></div></div><div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="Browse content"><div class="modal-content"><button class="close-btn" onclick="hideModal()">×</button><div class="modal-header"><h3 class="modal-title">Browse Content</h3><select id="mainTabSelect" class="mobile-select" onchange="switchTab(this.value, event)"><option value="search">Search</option><option value="favorites">Favorites</option><option value="history">Watched</option></select><div class="tab-navigation"><button class="tab-btn active" data-tab="search" onclick="switchTab('search', event)"><span class="material-symbols-outlined">search</span><span class="tab-btn-text">Search</span></button><button class="tab-btn" data-tab="favorites" onclick="switchTab('favorites', event)"><span class="material-symbols-outlined">favorite</span><span class="tab-btn-text">Favorites</span></button><button class="tab-btn" data-tab="history" onclick="switchTab('history', event)"><span class="material-symbols-outlined">history</span><span class="tab-btn-text">Watched</span></button></div><div id="search-section"><select id="subTabSelect" class="mobile-select" onchange="showSearchSubTab(this.value)"><option value="direct">Direct</option><option value="browse">Browse</option></select><div class="sub-tab-navigation"><button class="sub-tab-btn active" data-tab="browse" onclick="showSearchSubTab('browse')"><span class="material-symbols-outlined">search</span><span>Browse</span></button><button class="sub-tab-btn" data-tab="direct" onclick="showSearchSubTab('direct')"><span class="material-symbols-outlined">play_circle</span><span>Direct</span></button></div><div id="direct-play-section" style="display: none;"><div class="form-group"><label>Content Type</label><select id="type-sel" onchange="showSeries()"><option value="movie">Movie</option><option value="series">TV Series</option></select></div><div class="series-params" id="series-params"><div class="form-group"><label>Season</label><input type="number" id="season-input" placeholder="1" min="1"/></div><div class="form-group"><label>Episode</label><input type="number" id="episode-input" placeholder="1" min="1"/></div></div><div class="form-group"><label>IMDb ID</label><input type="text" id="id-input" placeholder="e.g., tt1234567"/></div><button class="btn full-width" onclick="loadPlayerDirect()"><span class="material-symbols-outlined">play_circle</span> Play from IMDb ID</button></div><div id="browse-section" style="display: none;"><div class="form-group"><label>Search by Name</label><div class="search-row"><input type="text" id="search-input" placeholder="Type to search... (Press / to search)" oninput="liveSearch(); toggleRecentSearches()" onfocus="toggleRecentSearches()" onblur="setTimeout(toggleRecentSearches, 200)" onkeydown="if(event.key==='Enter') liveSearch(true)" aria-label="Search movies and series"/><span class="search-indicator" id="searchIndicator"></span><span class="search-clear material-symbols-outlined" id="searchClear" onclick="clearSearch()">close</span></div><div class="recent-row" id="recentRow" style="display: none;"></div></div><div class="filter-row" id="filterRow"><div class="filter-chip active" data-tfilter="all" onclick="setTypeFilter('all', this)">All</div><div class="filter-chip" data-tfilter="movie" onclick="setTypeFilter('movie', this)">Movies</div><div class="filter-chip" data-tfilter="series" onclick="setTypeFilter('series', this)">Series</div><div class="filter-chip" onclick="openYearPicker()" aria-label="Filter by year"><span class="material-symbols-outlined">calendar_month</span> Year</div></div></div></div></div><div class="modal-body"><div id="view-toolbar" class="view-toolbar" style="display: none;"><button class="view-btn active" id="view-grid-btn" onclick="setViewMode('grid')" aria-label="Grid view"><span class="material-symbols-outlined">grid_view</span></button><button class="view-btn" id="view-horizontal-btn" onclick="setViewMode('horizontal')" aria-label="Horizontal view"><span class="material-symbols-outlined">view_module</span></button><button class="view-btn" id="view-list-btn" onclick="setViewMode('list')" aria-label="List view"><span class="material-symbols-outlined">view_list</span></button><select id="sortSelect" class="sort-select" onchange="setSortMode(this.value)" aria-label="Sort order"><option value="recent">Recent</option><option value="az">A–Z</option><option value="year">Year</option></select></div><div id="resultMeta" class="result-meta" aria-live="polite"></div><div id="results" class="results-grid"></div></div></div></div><div class="modal-overlay" id="helpModal" role="dialog" aria-modal="true" aria-label="Update log and info"><div class="modal-content" style="max-width: 700px;"><button class="close-btn" onclick="hideHelpModal()">×</button><div class="modal-header"><h3 class="modal-title">Update Log & Info</h3></div><div class="modal-body"><div style="color: #ddd; line-height: 1.6;"><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Latest Update: 11/8/2026</h3><ul class="update-log-list"><li><strong>Netflix-Style Card Morph:</strong> Hovering a movie card now animates it into a wider panel showing the backdrop, title, description and quick actions — the card grows horizontally in place instead of a floating popup. Works on desktop and TV; mobile keeps tap-to-detail.</li><li><strong>Continue Watching Management:</strong> Finished movies and fully-watched series auto-remove from Continue Watching. A "Clear All" button and per-card × buttons let you clean up manually. Home rails update live when you toggle favorite or watched — no more reloading to see changes.</li><li><strong>Icon Reliability:</strong> Material Symbols icons now stay hidden until the font is confirmed loaded, so you never see "play_circle" as literal text. Falls back gracefully after 3 seconds if the font check stalls.</li><li><strong>Refresh Metadata Button:</strong> A small reload icon in the detail modal and on the card morph panel clears the cached data for a title and re-fetches it from the API — handy when a title updated or loaded wrong.</li><li><strong>10-Minute Session Persistence:</strong> Reloading within 10 minutes of your last activity no longer asks for the password. The session survives hour boundaries too.</li><li><strong>TV-Safe Dropdowns:</strong> All dropdowns are now custom multi-choice popups that can be closed with Escape or Back — no more soft-lock risk on TV. Arrow keys navigate, Enter selects.</li><li><strong>Ad Shield Removed:</strong> The sandbox feature that blocked some sources from playing has been removed entirely — all embeds now load without sandbox restrictions.</li><li><strong>Cleaner Poster Placeholder:</strong> Missing posters now show a plain dark gradient instead of an emoji and text.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Latest Update: 11/6/2026</h3><ul class="update-log-list"><li><strong>Buttons Rewired The Old Way:</strong> Every card and button now uses the exact direct-click mechanism from the original version — no deferred pipelines, no double-fire, no lost clicks. Verified with real mouse clicks.</li><li><strong>Password Always First:</strong> The login gate shows on every load, topmost layer, before anything else renders. Deep links wait for login.</li><li><strong>10-Minute Session:</strong> Idle re-prompt tuned to 10 minutes.</li><li><strong>Zero-Animation Dialogs:</strong> All dialogs render instantly on every browser — entrance animations and backdrop blur removed (they caused invisible-dialog states on some devices).</li><li><strong>Compatibility Sweep:</strong> Modern CSS shorthands replaced with universal equivalents — works on older device browsers too.</li><li><strong>Hover Simplified:</strong> Back to the original scale-and-glow card hover — the expansion panel experiment is retired.</li><li><strong>Search Results Grid:</strong> Fixed to a proper poster grid (was stacking vertically on some devices).</li><li><strong>About Section:</strong> Creation date and version info added to this log.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Latest Update: 11/5/2026</h3><ul class="update-log-list"><li><strong>Netflix-Style Hero:</strong> The top banner now shows year, runtime/seasons and genres with Details alongside Play — and you choose how often it rotates (2h to weekly).</li><li><strong>More Rails:</strong> New Movies and New Series categories join the home screen, all toggleable in Settings.</li><li><strong>Sidebar Navigation:</strong> Switch the header buttons to a TV-friendly left sidebar (Settings → General).</li><li><strong>Settings, Rebuilt:</strong> A tabbed sidebar — General / Appearance / Home &amp; Rails / Player / Data &amp; Backup.</li><li><strong>Compact Backups:</strong> One-click copy/paste backup code moves everything between devices in a single short string.</li><li><strong>Detail Modal:</strong> More color, horizontal Season/Episode steppers with rollover, colored icon actions.</li><li><strong>Card Expansion Fixed:</strong> Only elongates horizontally — trailer, description and neatly positioned Play/Details fit the poster height; the duplicate play badge is gone.</li><li><strong>Playback + Safety:</strong> Player sandbox retuned so streams play while the top page stays protected from ad redirects.</li><li><strong>Rail Panels:</strong> Categories are indented with subtle tinted backgrounds for a richer look.</li><li><strong>Bigger Cards:</strong> Media cards grew for easier reading.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Latest Update: 11/4/2026</h3><ul class="update-log-list"><li><strong>Hero Banner:</strong> The home screen now opens with a wide featured backdrop — name, description and a big Play button, Netflix-style.</li><li><strong>Cards That Elongate:</strong> Hovering or arrow-selecting a card grows it in place to reveal the trailer preview, description and actions — no more floating popups.</li><li><strong>Rail Headers Redone:</strong> Big, plain, left-aligned names; no symbols, no collapsing.</li><li><strong>Connected Tag Pills:</strong> The little icons under cards are now one connected status bar, streaming-app style.</li><li><strong>Detail Flow Rebuilt:</strong> Continue → Episodes → accurate Season/Episode steppers (rolling into the next season) → Play, with compact icon actions at the bottom. Country and star rating removed.</li><li><strong>Blue by Default:</strong> Fresh blue accent pair out of the box (Settings still has every color).</li><li><strong>Click Outside to Close:</strong> Every dialog dismisses when you click the backdrop.</li><li><strong>Debug Console Upgraded:</strong> Optional action logging with breadcrumbs, restyled panel.</li><li><strong>Toasts to the Corner:</strong> Notifications now stack in the bottom-right corner.</li><li><strong>Nicer Controls:</strong> Restyled dropdowns, inputs and sliders (WebKit/Moz).</li><li><strong>Share Codes Removed:</strong> Not needed for a personal app — backup files still do everything.</li><li><strong>Logo Is a Logo:</strong> The header title no longer acts as a button.</li><li><strong>Update Log Restyled:</strong> Hover animations and cleaner formatting (you're looking at it).</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Update: 11/3/2026</h3><ul class="update-log-list"><li><strong>Home Screen Rails:</strong><span style="color: #00b894; font-weight: bold;">Added</span> Continue Watching, Favorites, and Trending rails to the home screen.</li><li><strong>D-Pad Engine Rewritten:</strong><span style="color: #00b894; font-weight: bold;">Added</span> remembered focus for TV navigation; Esc/Back now closes the player.</li><li><strong>Share Codes:</strong><span style="color: #00b894; font-weight: bold;">Added</span> gzip-compressed paste-string transfer between your devices.</li><li><strong>Deep Links:</strong><span style="color: #00b894; font-weight: bold;">Added</span><code style="background: #111; padding: 2px 5px; border-radius: 4px;">#/tt…</code> URLs that open any title directly.</li><li><strong>Search Upgrades:</strong><span style="color: #00b894; font-weight: bold;">Added</span> type filters with result counts and trending results on open.</li><li><strong>Card Quick Actions:</strong><span style="color: #00b894; font-weight: bold;">Added</span> hover quick actions and watched checkmarks for movies.</li><li><strong>Richer Details:</strong><span style="color: #00b894; font-weight: bold;">Added</span> runtime, country, cast, IMDb link, and Copy Link to the details modal.</li><li><strong>Episode Browser Upgrades:</strong><span style="color: #00b894; font-weight: bold;">Added</span> watch buttons, season progress, next-up badge, and mark season watched.</li><li><strong>Player Upgrades:</strong><span style="color: #00b894; font-weight: bold;">Added</span> title overlay, auto-hiding desktop controls, slow-source hint, and optional auto-next.</li><li><strong>Security & Polish:</strong><span style="color: #00b894; font-weight: bold;">Added</span> HTML escaping, sandboxed iframe, custom accent colors, contrast, and reduced motion.</li><li><strong>Offline Library:</strong><span style="color: #00b894; font-weight: bold;">Added</span> an offline metadata toggle with a size cap.</li><li><strong>Debug Console:</strong><span style="color: #00b894; font-weight: bold;">Added</span> an owner-facing debug panel (enable Debug Mode in Settings).</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Update: 9/12/2026</h3><ul class="update-log-list"><li><strong>API Swap:</strong><span style="color: #ff4c4c; font-weight: bold;">Removed</span><code style="background: #111; padding: 2px 5px; border-radius: 4px; color: #ff4c4c;">api.balloonerismm.workers.dev</code> / <code style="background: #111; padding: 2px 5px; border-radius: 4px; color: #ff4c4c;">tv-api.com</code> and <span style="color: #00b894; font-weight: bold;">Added</span><code style="background: #111; padding: 2px 5px; border-radius: 4px; color: #00b894;">v3-cinemeta.strem.io</code> for search and metadata.</li><li><strong>Age Rating System:</strong><span style="color: #ff4c4c; font-weight: bold;">Removed</span> the custom IMDb Parental Guide age calculation algorithm, as the new Stremio API does not provide severity breakdowns.</li><li><strong>View Modes:</strong><span style="color: #00b894; font-weight: bold;">Added</span> Grid, Horizontal, and List view toggles for Favorites and History.</li><li><strong>Card Data:</strong><span style="color: #00b894; font-weight: bold;">Added</span> current season progress (e.g., S1: 5/10) and visual progress bars to series cards.</li><li><strong>Dynamic Theming:</strong><span style="color: #00b894; font-weight: bold;">Added</span> full dynamic color adaptation across the UI, including the media modal and all buttons based on user preferences.</li><li><strong>Manual TVMaze ID:</strong><span style="color: #00b894; font-weight: bold;">Added</span> a toast prompt to manually input a TVMaze ID if the automatic lookup fails for a series.</li><li><strong>API Status Check:</strong><span style="color: #00b894; font-weight: bold;">Added</span> a login check that disables search if the API is offline to save usage.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Update: 7/24/2026</h3><ul class="update-log-list"><li><strong>Performance Restored:</strong> Reverted heavy background and UI effects to fix lag.</li><li><strong>Player Controls Fixed:</strong> Controls are now permanently visible and clickable during playback.</li><li><strong>Card Layout Split:</strong> Search uses the classic vertical grid. Favorites & History use the new horizontal cards.</li><li><strong>Filters Organized:</strong> Genre filters are now exclusive to the Browse tab to keep Direct clean.</li><li><strong>Legacy Importer:</strong> The Data Importer now detects and supports old backup formats flawlessly.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid #3a3a6b; padding-left: 15px; opacity: 0.9;"><h3 style="color: #a2a2b5; font-size: 16px; margin-bottom: 10px;">Update: 7/16/2026</h3><ul class="update-log-list"><li><strong>Mobile Controls Fix:</strong> Player controls now stay accessible on mobile devices even when dimmed.</li><li><strong>Enhanced Year Picker:</strong> You can now click, use arrow keys, or scroll to select years. Added a Range mode to filter between two years.</li><li><strong>Trending Home Screen:</strong> Added a "Trending" tab to instantly show popular movies and shows when opening Browse.</li><li><strong>Episode Search:</strong> Added a search bar inside the Episode Browser to instantly filter episodes by name or number.</li><li><strong>Recently Searched:</strong> Search bar now shows a row of your recent search terms for quick re-searching.</li><li><strong>Keyboard Cheat Sheet:</strong> Press <code style="background: #111; padding: 2px 5px; border-radius: 4px;">?</code> anywhere to view all shortcuts.</li><li><strong>Auto-Fullscreen:</strong> Player now automatically enters fullscreen when you click Play.</li><li><strong>Progress Bars:</strong> TV show cards now feature a thin visual progress bar indicating how much you've watched.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid #3a3a6b; padding-left: 15px; opacity: 0.9;"><h3 style="color: #a2a2b5; font-size: 16px; margin-bottom: 10px;">Update: 7/15/2026</h3><ul class="update-log-list"><li><strong>Advanced Search Filters:</strong> Added animated genre chips and a Samsung-style scroll wheel for filtering by Year.</li><li><strong>Dual-Tone Theming:</strong> Customization expanded with Main and Secondary accent colors. The entire UI dynamically adapts.</li><li><strong>Data Management Suite:</strong> Full control over backups. Export specific data and import selectively from a file preview.</li><li><strong>Settings Menu:</strong> Added a full settings menu to customize Accent Color, Default Video Source, and Adult Content filtering.</li><li><strong>Performance Boost:</strong> Decoupled TVMaze API from the main details loading. Media modals now open instantly.</li><li><strong>Global Quick-Search:</strong> Press <code style="background: #111; padding: 2px 5px; border-radius: 4px;">Ctrl + K</code> or <code style="background: #111; padding: 2px 5px; border-radius: 4px;">/</code> anywhere to instantly open search.</li><li><strong>Context Menus:</strong> Right-click (or long-press) any movie card to quickly Play, Favorite, or open Details.</li><li><strong>Source Menu Overhaul:</strong> Redesigned the video source selector to be visually cleaner and fixed a bug preventing sources from switching properly.</li><li><strong>Trailers:</strong> Added a "Watch Trailer" button to the media details modal.</li><li><strong>PWA Support:</strong> The app is now installable as a standalone application on your desktop, phone, or TV.</li><li><strong>UI/UX Polish:</strong> Continue Watching button, Toaster Notifications, Skeleton loaders, auto-hiding player controls, and empty state graphics.</li><li><strong>New Searching API:</strong> Stopped using <a class="tooltip-link" href="https://imdbapi.dev" target="_blank">ImdbAPI.dev</a> for unknown reasons and replaced it with <a class="tooltip-link" href="https://api.balloonerismm.workers.dev/docs" target="_blank">api.balloonerismm.workers.dev</a>.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid #3a3a6b; padding-left: 15px; opacity: 0.8;"><h3 style="color: #a2a2b5; font-size: 16px; margin-bottom: 10px;">Update: 4/30/2026</h3><ul class="update-log-list"><li><strong>Navigation:</strong> Added Previous/Next buttons for seamless episode switching.</li><li><strong>TV Support:</strong> Implemented D-Pad spatial navigation specifically for TV users.</li><li><strong>UI Tweaks:</strong> Removed the old dropdown menu in favor of a cleaner layout.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid #3a3a6b; padding-left: 15px; opacity: 0.8;"><h3 style="color: #a2a2b5; font-size: 16px; margin-bottom: 10px;">Update: 3/29/2026</h3><ul class="update-log-list"><li><strong>Media Details:</strong> Added Description, Rating, Genres, and Year to the Media Details modal.</li><li><strong>API Integration:</strong> Integrated new APIs for fetching details about Movies & Series (<a href="https://www.tvmaze.com/" target="_blank">TVMaze.com</a> & <a href="https://imdbapi.dev" target="_blank">ImdbAPI.dev</a>).</li></ul></div><div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #333;"><p style="font-size: 12px; color: #8a8aa8; margin: 0;"><strong style="color: #9a9ab5;">Current APIs:</strong><span style="color: #8a8aa8;"><span style="color: #00b894; font-weight: bold;">v3-cinemeta.strem.io</span>, api.tvmaze.com, vidsrc.me, 2embed.cc</span></p></div></div></div></div></div><div class="movie-detail-modal" id="movieDetailModal" role="dialog" aria-modal="true" aria-label="Title details"><div class="movie-detail-content"><button class="close-btn" onclick="hideMovieDetail()" style="position: absolute; top: 15px; right: 15px; z-index: 100;">×</button><div class="movie-detail-layout" id="movieDetailLayout"></div></div></div><div class="episode-browser" id="episodeBrowser" role="dialog" aria-modal="true" aria-label="Episode browser"><div class="eb-header"><div class="eb-title" id="ebTitle">Series Name</div><div class="eb-search"><input type="text" id="episodeSearchInput" placeholder="Filter episodes..." oninput="filterEpisodes()" aria-label="Filter episodes"/></div><button class="btn" id="markSeasonBtn" onclick="markSeasonWatched()" title="Mark every episode of this season as watched"><span class="material-symbols-outlined">done_all</span><span id="markSeasonLabel">Mark season watched</span></button><button class="btn" onclick="closeEpisodeBrowser()" aria-label="Close episode list"><span class="material-symbols-outlined">close</span> Close</button></div><div class="eb-body"><div class="eb-season-nav" id="ebSeasonNav"></div><div class="episode-grid" id="episodeGrid"></div></div></div><div class="player-container" id="embeddiv"><div id="playerLoader"><span class="material-symbols-outlined">progress_activity</span></div><div class="player-title-overlay" id="playerTitleOverlay"><span id="ptoTitle"></span><span class="pto-ep" id="ptoEp" style="display:none"></span></div><div class="player-finished-banner" id="player-finished-banner"><p>You have finished watching <span></span></p></div><button class="source-hint" id="sourceHintBtn" onclick="switchSourceHint()" aria-label="Switch video source"><span class="material-symbols-outlined">swap_horiz</span><span id="sourceHintLabel">Not loading? Switch to 2Embed</span></button><div class="auto-next-banner" id="autoNextBanner"><span>Next episode in <b id="autoNextCount">20</b>s</span><button class="btn" onclick="autoNextNow()">Play now</button><button class="btn" style="background:#333" onclick="cancelAutoNext()">Cancel</button></div><div class="player-controls-wrapper" id="playerControlsWrapper"><div class="episode-nav-group" id="episodeNavGroup"><button class="player-ctrl-btn ep-nav" id="prevEpBtn" tabindex="0" onclick="playPrevEpisode()"><span class="material-symbols-outlined">skip_previous</span><span class="player-ctrl-label" id="prevEpLabel">Prev</span></button><button class="player-ctrl-btn ep-nav" id="nextEpBtn" tabindex="0" onclick="playNextEpisode()"><span class="material-symbols-outlined">skip_next</span><span class="player-ctrl-label" id="nextEpLabel">Next</span></button></div><button class="player-ctrl-btn" id="playerEpBtn" tabindex="0" style="display:none" onclick="openEpisodeBrowser(currentItem.tvmazeId)"><span class="material-symbols-outlined">list</span><span class="player-ctrl-label">Episodes</span></button><button class="player-ctrl-btn" tabindex="0" onclick="showMovieDetail(currentItem)"><span class="material-symbols-outlined">info</span><span class="player-ctrl-label">Details</span></button><button class="player-ctrl-btn" tabindex="0" onclick="openSourceSelector()"><span class="material-symbols-outlined">swap_horiz</span><span class="player-ctrl-label">Source</span></button><button class="player-ctrl-btn danger" tabindex="0" onclick="closePlayer()"><span class="material-symbols-outlined">close</span><span class="player-ctrl-label">Close</span></button></div><div class="source-selector-modal" id="sourceSelector"><h4>Select Video Source</h4><div class="source-list"><button class="source-btn active" data-src="vidsrc" onclick="changeSource('vidsrc', event)"><span class="material-symbols-outlined">hd</span><div class="source-info"><span class="source-name">VidSrc</span><span class="source-desc">Primary - High Quality</span></div></button><button class="source-btn" data-src="2embed" onclick="changeSource('2embed', event)"><span class="material-symbols-outlined">videocam</span><div class="source-info"><span class="source-name">2Embed</span><span class="source-desc">Backup - Reliable</span></div></button></div><button class="btn full-width" style="margin-top:5px; background:#333;" onclick="closeSourceSelector()">Cancel</button></div><div id="iframe-holder" style="width:100%;height:100%"></div></div><div class="context-menu" id="contextMenu"><div class="context-item" id="ctxPlay"><span class="material-symbols-outlined">play_circle</span> Play Now</div><div class="context-item" id="ctxDetails"><span class="material-symbols-outlined">info</span> View Details</div><div class="context-item" id="ctxFav"><span class="material-symbols-outlined">favorite</span> Toggle Favorite</div></div><div class="modal-overlay" id="debugPanel" role="dialog" aria-modal="true" aria-label="Debug console"><div class="modal-content" style="max-width: 800px;"><button class="close-btn" onclick="hideDebugPanel()">×</button><div class="modal-header"><h3 class="modal-title">Debug Console</h3></div><div class="modal-body"><div class="debug-grid"><div class="debug-section"><h4>Action Log</h4><div class="debug-logbar"><label class="checkbox-label"><input type="checkbox" id="dbgLogToggle"> Log actions</label><button class="btn" onclick="clearActionLog()">Clear</button></div><div id="dbgLogList" class="debug-loglist"></div></div><div class="debug-section"><h4>Live State</h4><div class="debug-kv"><span class="debug-key">Current item</span><span class="debug-val" id="dbgState">—</span></div><div class="debug-kv"><span class="debug-key">Player</span><span class="debug-val" id="dbgPlayer">closed</span></div><div class="debug-kv"><span class="debug-key">API</span><span class="debug-val" id="dbgApi">online</span></div><div class="debug-kv"><span class="debug-key">Requests</span><span class="debug-val" id="dbgReq">0</span></div></div><div class="debug-section"><h4>ID Overrides</h4><div class="form-group"><label>TVMaze Show ID <small style="color:#8a8aa8; font-weight:400;">(applies to the currently open series)</small></label><div class="search-row"><input type="text" id="dbgTvmazeInput" placeholder="e.g., 431" inputmode="numeric" aria-label="TVMaze show ID"/><button class="btn" onclick="applyDebugTvmazeId()">Apply</button></div></div><div class="form-group"><label>Open Title by IMDb ID</label><div class="search-row"><input type="text" id="dbgImdbInput" placeholder="tt1234567" aria-label="IMDb ID"/><select id="dbgTypeSelect" aria-label="Content type"><option value="movie">Movie</option><option value="series">Series</option></select><button class="btn" onclick="openDebugTitle()">Open</button></div></div></div><div class="debug-section"><h4>Storage Keys</h4><div id="dbgKeys"></div><div class="debug-actions"><button class="btn" onclick="renderDebugKeys()">Refresh keys</button></div></div><div class="debug-section"><h4>Caches</h4><div class="debug-actions"><button class="btn" onclick="clearMetaCache()">Clear meta</button><button class="btn" onclick="clearTrendingCache()">Clear trending</button><button class="btn" onclick="clearTvmazeCache()">Clear TVMaze</button><button class="btn" style="background: #333;" onclick="debugClearOffline()">Clear offline</button></div><div class="debug-meter"><div class="debug-meter-bar" id="dbgOfflineBar"></div></div><div id="dbgOfflineNote" class="debug-val">Offline module unavailable.</div></div></div></div></div></div><div id="cardPreview" class="card-preview" aria-hidden="true"><div class="card-preview-media"><div class="card-preview-media-title"></div></div><div class="card-preview-body"><div class="card-preview-meta"></div><div class="card-preview-desc"></div><div class="card-preview-actions"><button class="btn cm-play" type="button"><span class="material-symbols-outlined">play_arrow</span> Play</button><button class="btn cm-trailer" type="button" title="Watch Trailer"><span class="material-symbols-outlined">movie</span></button><button class="btn cm-details" type="button" title="Details"><span class="material-symbols-outlined">info</span></button></div></div></div><div id="toastContainer"></div><script>
+</button></div></div></div><div class="cache-meter"><div class="cache-meter-bar" id="offlineMeterBar"></div></div><p class="cache-note" id="offlineMeterNote">Offline cache: —</p></div></div></div><div class="pwd-modal" id="pwdmodal" role="dialog" aria-modal="true" aria-label="Sign in" style="z-index: 99999;"><div class="pwd-content"><h3 id="loginHeading">Welcome Back</h3><div id="loginFields"><input type="text" id="loginUser" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter') checkPwd()" aria-label="Username" style="margin-bottom:8px;"/><input type="password" id="pwdinput" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') checkPwd()" aria-label="Password"/><button class="btn full-width" id="loginBtn" onclick="checkPwd()">Sign In</button></div><div id="redeemFields" style="display:none;"><input type="text" id="redeemCode" placeholder="Invite code (HLX-XXXXX-XXXXX)" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter') HARLEY.redeemSubmit()" aria-label="Invite code" style="margin-bottom:8px;"/><input type="text" id="redeemUser" placeholder="Pick a username" autocomplete="username" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter') HARLEY.redeemSubmit()" aria-label="Username" style="margin-bottom:8px;"/><input type="password" id="redeemPass" placeholder="Pick a password (8+ chars, one digit)" autocomplete="new-password" onkeydown="if(event.key==='Enter') HARLEY.redeemSubmit()" aria-label="New password"/><button class="btn full-width" id="redeemBtn" onclick="HARLEY.redeemSubmit()">Create account</button></div><p class="error-msg" id="pwderror" role="alert"></p><div class="login-links"><a id="redeemToggle" onclick="HARLEY.toggleRedeem();return false;">I have an invite code</a><a id="loginToggle" onclick="HARLEY.toggleRedeem();return false;" style="display:none;">Back to sign in</a></div><a id="discordBtn" class="btn btn-ghost full-width" style="display:none;margin-top:10px;" href="/api/auth/discord/start">Continue with Discord</a></div></div><div class="modal-overlay" id="disclaimerOverlay" role="dialog" aria-modal="true" aria-label="Terms of service"><div class="disclaimer"><h2 id="disclaimerTitle">Terms of Service & Disclaimer</h2><p><strong>Last Updated: 12 September 2026</strong></p><h3>1. No Hosted Content</h3><p>Harley's Movie Player is strictly a digital search and aggregation tool. We do not host, upload, store, or stream any video content on our servers. All media data, images, and video embeds are fetched dynamically from third-party APIs (such as Stremio, TVMaze, VidSrc, and 2Embed). We have no control over and are not responsible for the legality, accuracy, or copyright compliance of these external sources.</p><h3>2. Zero Liability</h3><p>By using this application, you agree that the creator ("Heroharley") and affiliates are completely immune from any legal action, claims, or damages. We are not liable for any data breaches, malware, or unwanted advertisements originating from third-party embeds. You assume all risk and responsibility for the use of this service.</p><h3>3. User Responsibility & Security</h3><p>It is your sole responsibility to comply with your local copyright and intellectual property laws. We strongly recommend using an adblocker and a VPN for enhanced security and privacy while streaming content from the internet.</p><h3>4. Irrevocable Acceptance</h3><p>By clicking "I Agree & Continue", your acceptance of these terms is permanently recorded on this device. You cannot un-accept these terms through the application. If you do not agree with any part of this agreement, you must close this page and cease use of the application immediately.</p><h6><strong>Made by Heroharley. Since 3 June 2025</strong></h6><button class="btn full-width" onclick="acceptDisclaimer()" style="margin-top: 20px;">I Agree & Continue</button></div></div><div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-label="Confirmation"><div class="disclaimer" style="width: 400px; text-align: center;"><h2 id="confirmTitle" style="color: #ff4c4c; border: none;">⚠️ Are You Sure?</h2><p id="confirmMsg">This cannot be undone.</p><div style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;"><button class="btn" onclick="closeConfirmModal()" style="background: #333;">Cancel</button><button class="btn danger" id="confirmOkBtn" onclick="runConfirm()">Confirm</button></div></div></div><div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="Browse content"><div class="modal-content"><button class="close-btn" onclick="hideModal()">×</button><div class="modal-header"><h3 class="modal-title">Browse Content</h3><select id="mainTabSelect" class="mobile-select" onchange="switchTab(this.value, event)"><option value="search">Search</option><option value="favorites">Favorites</option><option value="history">Watched</option></select><div class="tab-navigation"><button class="tab-btn active" data-tab="search" onclick="switchTab('search', event)"><span class="material-symbols-outlined">search</span><span class="tab-btn-text">Search</span></button><button class="tab-btn" data-tab="favorites" onclick="switchTab('favorites', event)"><span class="material-symbols-outlined">favorite</span><span class="tab-btn-text">Favorites</span></button><button class="tab-btn" data-tab="history" onclick="switchTab('history', event)"><span class="material-symbols-outlined">history</span><span class="tab-btn-text">Watched</span></button></div><div id="search-section"><select id="subTabSelect" class="mobile-select" onchange="showSearchSubTab(this.value)"><option value="direct">Direct</option><option value="browse">Browse</option></select><div class="sub-tab-navigation"><button class="sub-tab-btn active" data-tab="browse" onclick="showSearchSubTab('browse')"><span class="material-symbols-outlined">search</span><span>Browse</span></button><button class="sub-tab-btn" data-tab="direct" onclick="showSearchSubTab('direct')"><span class="material-symbols-outlined">play_circle</span><span>Direct</span></button></div><div id="direct-play-section" style="display: none;"><div class="form-group"><label>Content Type</label><select id="type-sel" onchange="showSeries()"><option value="movie">Movie</option><option value="series">TV Series</option></select></div><div class="series-params" id="series-params"><div class="form-group"><label>Season</label><input type="number" id="season-input" placeholder="1" min="1"/></div><div class="form-group"><label>Episode</label><input type="number" id="episode-input" placeholder="1" min="1"/></div></div><div class="form-group"><label>IMDb ID</label><input type="text" id="id-input" placeholder="e.g., tt1234567"/></div><button class="btn full-width" onclick="loadPlayerDirect()"><span class="material-symbols-outlined">play_circle</span> Play from IMDb ID</button></div><div id="browse-section" style="display: none;"><div class="form-group"><label>Search by Name</label><div class="search-row"><input type="text" id="search-input" placeholder="Type to search... (Press / to search)" oninput="liveSearch(); toggleRecentSearches()" onfocus="toggleRecentSearches()" onblur="setTimeout(toggleRecentSearches, 200)" onkeydown="if(event.key==='Enter') liveSearch(true)" aria-label="Search movies and series"/><span class="search-indicator" id="searchIndicator"></span><span class="search-clear material-symbols-outlined" id="searchClear" onclick="clearSearch()">close</span></div><div class="recent-row" id="recentRow" style="display: none;"></div></div><div class="filter-row" id="filterRow"><div class="filter-chip active" data-tfilter="all" onclick="setTypeFilter('all', this)">All</div><div class="filter-chip" data-tfilter="movie" onclick="setTypeFilter('movie', this)">Movies</div><div class="filter-chip" data-tfilter="series" onclick="setTypeFilter('series', this)">Series</div><div class="filter-chip" onclick="openYearPicker()" aria-label="Filter by year"><span class="material-symbols-outlined">calendar_month</span> Year</div></div></div></div></div><div class="modal-body"><div id="view-toolbar" class="view-toolbar" style="display: none;"><button class="view-btn active" id="view-grid-btn" onclick="setViewMode('grid')" aria-label="Grid view"><span class="material-symbols-outlined">grid_view</span></button><button class="view-btn" id="view-horizontal-btn" onclick="setViewMode('horizontal')" aria-label="Horizontal view"><span class="material-symbols-outlined">view_module</span></button><button class="view-btn" id="view-list-btn" onclick="setViewMode('list')" aria-label="List view"><span class="material-symbols-outlined">view_list</span></button><select id="sortSelect" class="sort-select" onchange="setSortMode(this.value)" aria-label="Sort order"><option value="recent">Recent</option><option value="az">A–Z</option><option value="year">Year</option></select></div><div id="resultMeta" class="result-meta" aria-live="polite"></div><div id="results" class="results-grid"></div></div></div></div><div class="modal-overlay" id="helpModal" role="dialog" aria-modal="true" aria-label="Update log and info"><div class="modal-content" style="max-width: 700px;"><button class="close-btn" onclick="hideHelpModal()">×</button><div class="modal-header"><h3 class="modal-title">Update Log & Info</h3></div><div class="modal-body"><div style="color: #ddd; line-height: 1.6;"><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Latest Update: 11/8/2026</h3><ul class="update-log-list"><li><strong>Netflix-Style Card Morph:</strong> Hovering a movie card now animates it into a wider panel showing the backdrop, title, description and quick actions — the card grows horizontally in place instead of a floating popup. Works on desktop and TV; mobile keeps tap-to-detail.</li><li><strong>Continue Watching Management:</strong> Finished movies and fully-watched series auto-remove from Continue Watching. A "Clear All" button and per-card × buttons let you clean up manually. Home rails update live when you toggle favorite or watched — no more reloading to see changes.</li><li><strong>Icon Reliability:</strong> Material Symbols icons now stay hidden until the font is confirmed loaded, so you never see "play_circle" as literal text. Falls back gracefully after 3 seconds if the font check stalls.</li><li><strong>Refresh Metadata Button:</strong> A small reload icon in the detail modal and on the card morph panel clears the cached data for a title and re-fetches it from the API — handy when a title updated or loaded wrong.</li><li><strong>10-Minute Session Persistence:</strong> Reloading within 10 minutes of your last activity no longer asks for the password. The session survives hour boundaries too.</li><li><strong>TV-Safe Dropdowns:</strong> All dropdowns are now custom multi-choice popups that can be closed with Escape or Back — no more soft-lock risk on TV. Arrow keys navigate, Enter selects.</li><li><strong>Ad Shield Removed:</strong> The sandbox feature that blocked some sources from playing has been removed entirely — all embeds now load without sandbox restrictions.</li><li><strong>Cleaner Poster Placeholder:</strong> Missing posters now show a plain dark gradient instead of an emoji and text.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Latest Update: 11/6/2026</h3><ul class="update-log-list"><li><strong>Buttons Rewired The Old Way:</strong> Every card and button now uses the exact direct-click mechanism from the original version — no deferred pipelines, no double-fire, no lost clicks. Verified with real mouse clicks.</li><li><strong>Password Always First:</strong> The login gate shows on every load, topmost layer, before anything else renders. Deep links wait for login.</li><li><strong>10-Minute Session:</strong> Idle re-prompt tuned to 10 minutes.</li><li><strong>Zero-Animation Dialogs:</strong> All dialogs render instantly on every browser — entrance animations and backdrop blur removed (they caused invisible-dialog states on some devices).</li><li><strong>Compatibility Sweep:</strong> Modern CSS shorthands replaced with universal equivalents — works on older device browsers too.</li><li><strong>Hover Simplified:</strong> Back to the original scale-and-glow card hover — the expansion panel experiment is retired.</li><li><strong>Search Results Grid:</strong> Fixed to a proper poster grid (was stacking vertically on some devices).</li><li><strong>About Section:</strong> Creation date and version info added to this log.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Latest Update: 11/5/2026</h3><ul class="update-log-list"><li><strong>Netflix-Style Hero:</strong> The top banner now shows year, runtime/seasons and genres with Details alongside Play — and you choose how often it rotates (2h to weekly).</li><li><strong>More Rails:</strong> New Movies and New Series categories join the home screen, all toggleable in Settings.</li><li><strong>Sidebar Navigation:</strong> Switch the header buttons to a TV-friendly left sidebar (Settings → General).</li><li><strong>Settings, Rebuilt:</strong> A tabbed sidebar — General / Appearance / Home &amp; Rails / Player / Data &amp; Backup.</li><li><strong>Compact Backups:</strong> One-click copy/paste backup code moves everything between devices in a single short string.</li><li><strong>Detail Modal:</strong> More color, horizontal Season/Episode steppers with rollover, colored icon actions.</li><li><strong>Card Expansion Fixed:</strong> Only elongates horizontally — trailer, description and neatly positioned Play/Details fit the poster height; the duplicate play badge is gone.</li><li><strong>Playback + Safety:</strong> Player sandbox retuned so streams play while the top page stays protected from ad redirects.</li><li><strong>Rail Panels:</strong> Categories are indented with subtle tinted backgrounds for a richer look.</li><li><strong>Bigger Cards:</strong> Media cards grew for easier reading.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Latest Update: 11/4/2026</h3><ul class="update-log-list"><li><strong>Hero Banner:</strong> The home screen now opens with a wide featured backdrop — name, description and a big Play button, Netflix-style.</li><li><strong>Cards That Elongate:</strong> Hovering or arrow-selecting a card grows it in place to reveal the trailer preview, description and actions — no more floating popups.</li><li><strong>Rail Headers Redone:</strong> Big, plain, left-aligned names; no symbols, no collapsing.</li><li><strong>Connected Tag Pills:</strong> The little icons under cards are now one connected status bar, streaming-app style.</li><li><strong>Detail Flow Rebuilt:</strong> Continue → Episodes → accurate Season/Episode steppers (rolling into the next season) → Play, with compact icon actions at the bottom. Country and star rating removed.</li><li><strong>Blue by Default:</strong> Fresh blue accent pair out of the box (Settings still has every color).</li><li><strong>Click Outside to Close:</strong> Every dialog dismisses when you click the backdrop.</li><li><strong>Debug Console Upgraded:</strong> Optional action logging with breadcrumbs, restyled panel.</li><li><strong>Toasts to the Corner:</strong> Notifications now stack in the bottom-right corner.</li><li><strong>Nicer Controls:</strong> Restyled dropdowns, inputs and sliders (WebKit/Moz).</li><li><strong>Share Codes Removed:</strong> Not needed for a personal app — backup files still do everything.</li><li><strong>Logo Is a Logo:</strong> The header title no longer acts as a button.</li><li><strong>Update Log Restyled:</strong> Hover animations and cleaner formatting (you're looking at it).</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Update: 11/3/2026</h3><ul class="update-log-list"><li><strong>Home Screen Rails:</strong><span style="color: #00b894; font-weight: bold;">Added</span> Continue Watching, Favorites, and Trending rails to the home screen.</li><li><strong>D-Pad Engine Rewritten:</strong><span style="color: #00b894; font-weight: bold;">Added</span> remembered focus for TV navigation; Esc/Back now closes the player.</li><li><strong>Share Codes:</strong><span style="color: #00b894; font-weight: bold;">Added</span> gzip-compressed paste-string transfer between your devices.</li><li><strong>Deep Links:</strong><span style="color: #00b894; font-weight: bold;">Added</span><code style="background: #111; padding: 2px 5px; border-radius: 4px;">#/tt…</code> URLs that open any title directly.</li><li><strong>Search Upgrades:</strong><span style="color: #00b894; font-weight: bold;">Added</span> type filters with result counts and trending results on open.</li><li><strong>Card Quick Actions:</strong><span style="color: #00b894; font-weight: bold;">Added</span> hover quick actions and watched checkmarks for movies.</li><li><strong>Richer Details:</strong><span style="color: #00b894; font-weight: bold;">Added</span> runtime, country, cast, IMDb link, and Copy Link to the details modal.</li><li><strong>Episode Browser Upgrades:</strong><span style="color: #00b894; font-weight: bold;">Added</span> watch buttons, season progress, next-up badge, and mark season watched.</li><li><strong>Player Upgrades:</strong><span style="color: #00b894; font-weight: bold;">Added</span> title overlay, auto-hiding desktop controls, slow-source hint, and optional auto-next.</li><li><strong>Security & Polish:</strong><span style="color: #00b894; font-weight: bold;">Added</span> HTML escaping, sandboxed iframe, custom accent colors, contrast, and reduced motion.</li><li><strong>Offline Library:</strong><span style="color: #00b894; font-weight: bold;">Added</span> an offline metadata toggle with a size cap.</li><li><strong>Debug Console:</strong><span style="color: #00b894; font-weight: bold;">Added</span> an owner-facing debug panel (enable Debug Mode in Settings).</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Update: 9/12/2026</h3><ul class="update-log-list"><li><strong>API Swap:</strong><span style="color: #ff4c4c; font-weight: bold;">Removed</span><code style="background: #111; padding: 2px 5px; border-radius: 4px; color: #ff4c4c;">api.balloonerismm.workers.dev</code> / <code style="background: #111; padding: 2px 5px; border-radius: 4px; color: #ff4c4c;">tv-api.com</code> and <span style="color: #00b894; font-weight: bold;">Added</span><code style="background: #111; padding: 2px 5px; border-radius: 4px; color: #00b894;">v3-cinemeta.strem.io</code> for search and metadata.</li><li><strong>Age Rating System:</strong><span style="color: #ff4c4c; font-weight: bold;">Removed</span> the custom IMDb Parental Guide age calculation algorithm, as the new Stremio API does not provide severity breakdowns.</li><li><strong>View Modes:</strong><span style="color: #00b894; font-weight: bold;">Added</span> Grid, Horizontal, and List view toggles for Favorites and History.</li><li><strong>Card Data:</strong><span style="color: #00b894; font-weight: bold;">Added</span> current season progress (e.g., S1: 5/10) and visual progress bars to series cards.</li><li><strong>Dynamic Theming:</strong><span style="color: #00b894; font-weight: bold;">Added</span> full dynamic color adaptation across the UI, including the media modal and all buttons based on user preferences.</li><li><strong>Manual TVMaze ID:</strong><span style="color: #00b894; font-weight: bold;">Added</span> a toast prompt to manually input a TVMaze ID if the automatic lookup fails for a series.</li><li><strong>API Status Check:</strong><span style="color: #00b894; font-weight: bold;">Added</span> a login check that disables search if the API is offline to save usage.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid var(--accent); padding-left: 15px;"><h3 style="color: var(--accent); font-size: 18px; margin-bottom: 10px;">Update: 7/24/2026</h3><ul class="update-log-list"><li><strong>Performance Restored:</strong> Reverted heavy background and UI effects to fix lag.</li><li><strong>Player Controls Fixed:</strong> Controls are now permanently visible and clickable during playback.</li><li><strong>Card Layout Split:</strong> Search uses the classic vertical grid. Favorites & History use the new horizontal cards.</li><li><strong>Filters Organized:</strong> Genre filters are now exclusive to the Browse tab to keep Direct clean.</li><li><strong>Legacy Importer:</strong> The Data Importer now detects and supports old backup formats flawlessly.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid #3a3a6b; padding-left: 15px; opacity: 0.9;"><h3 style="color: #a2a2b5; font-size: 16px; margin-bottom: 10px;">Update: 7/16/2026</h3><ul class="update-log-list"><li><strong>Mobile Controls Fix:</strong> Player controls now stay accessible on mobile devices even when dimmed.</li><li><strong>Enhanced Year Picker:</strong> You can now click, use arrow keys, or scroll to select years. Added a Range mode to filter between two years.</li><li><strong>Trending Home Screen:</strong> Added a "Trending" tab to instantly show popular movies and shows when opening Browse.</li><li><strong>Episode Search:</strong> Added a search bar inside the Episode Browser to instantly filter episodes by name or number.</li><li><strong>Recently Searched:</strong> Search bar now shows a row of your recent search terms for quick re-searching.</li><li><strong>Keyboard Cheat Sheet:</strong> Press <code style="background: #111; padding: 2px 5px; border-radius: 4px;">?</code> anywhere to view all shortcuts.</li><li><strong>Auto-Fullscreen:</strong> Player now automatically enters fullscreen when you click Play.</li><li><strong>Progress Bars:</strong> TV show cards now feature a thin visual progress bar indicating how much you've watched.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid #3a3a6b; padding-left: 15px; opacity: 0.9;"><h3 style="color: #a2a2b5; font-size: 16px; margin-bottom: 10px;">Update: 7/15/2026</h3><ul class="update-log-list"><li><strong>Advanced Search Filters:</strong> Added animated genre chips and a Samsung-style scroll wheel for filtering by Year.</li><li><strong>Dual-Tone Theming:</strong> Customization expanded with Main and Secondary accent colors. The entire UI dynamically adapts.</li><li><strong>Data Management Suite:</strong> Full control over backups. Export specific data and import selectively from a file preview.</li><li><strong>Settings Menu:</strong> Added a full settings menu to customize Accent Color, Default Video Source, and Adult Content filtering.</li><li><strong>Performance Boost:</strong> Decoupled TVMaze API from the main details loading. Media modals now open instantly.</li><li><strong>Global Quick-Search:</strong> Press <code style="background: #111; padding: 2px 5px; border-radius: 4px;">Ctrl + K</code> or <code style="background: #111; padding: 2px 5px; border-radius: 4px;">/</code> anywhere to instantly open search.</li><li><strong>Context Menus:</strong> Right-click (or long-press) any movie card to quickly Play, Favorite, or open Details.</li><li><strong>Source Menu Overhaul:</strong> Redesigned the video source selector to be visually cleaner and fixed a bug preventing sources from switching properly.</li><li><strong>Trailers:</strong> Added a "Watch Trailer" button to the media details modal.</li><li><strong>PWA Support:</strong> The app is now installable as a standalone application on your desktop, phone, or TV.</li><li><strong>UI/UX Polish:</strong> Continue Watching button, Toaster Notifications, Skeleton loaders, auto-hiding player controls, and empty state graphics.</li><li><strong>New Searching API:</strong> Stopped using <a class="tooltip-link" href="https://imdbapi.dev" target="_blank">ImdbAPI.dev</a> for unknown reasons and replaced it with <a class="tooltip-link" href="https://api.balloonerismm.workers.dev/docs" target="_blank">api.balloonerismm.workers.dev</a>.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid #3a3a6b; padding-left: 15px; opacity: 0.8;"><h3 style="color: #a2a2b5; font-size: 16px; margin-bottom: 10px;">Update: 4/30/2026</h3><ul class="update-log-list"><li><strong>Navigation:</strong> Added Previous/Next buttons for seamless episode switching.</li><li><strong>TV Support:</strong> Implemented D-Pad spatial navigation specifically for TV users.</li><li><strong>UI Tweaks:</strong> Removed the old dropdown menu in favor of a cleaner layout.</li></ul></div><div style="margin-bottom: 30px; border-left: 4px solid #3a3a6b; padding-left: 15px; opacity: 0.8;"><h3 style="color: #a2a2b5; font-size: 16px; margin-bottom: 10px;">Update: 3/29/2026</h3><ul class="update-log-list"><li><strong>Media Details:</strong> Added Description, Rating, Genres, and Year to the Media Details modal.</li><li><strong>API Integration:</strong> Integrated new APIs for fetching details about Movies & Series (<a href="https://www.tvmaze.com/" target="_blank">TVMaze.com</a> & <a href="https://imdbapi.dev" target="_blank">ImdbAPI.dev</a>).</li></ul></div><div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #333;"><p style="font-size: 12px; color: #8a8aa8; margin: 0;"><strong style="color: #9a9ab5;">Current APIs:</strong><span style="color: #8a8aa8;"><span style="color: #00b894; font-weight: bold;">v3-cinemeta.strem.io</span>, api.tvmaze.com, vidsrc.me, 2embed.cc</span></p></div></div></div></div></div><div class="movie-detail-modal" id="movieDetailModal" role="dialog" aria-modal="true" aria-label="Title details"><div class="movie-detail-content"><button class="close-btn" onclick="hideMovieDetail()" style="position: absolute; top: 15px; right: 15px; z-index: 100;">×</button><div class="movie-detail-layout" id="movieDetailLayout"></div></div></div><div class="episode-browser" id="episodeBrowser" role="dialog" aria-modal="true" aria-label="Episode browser"><div class="eb-header"><div class="eb-title" id="ebTitle">Series Name</div><div class="eb-search"><input type="text" id="episodeSearchInput" placeholder="Filter episodes..." oninput="filterEpisodes()" aria-label="Filter episodes"/></div><button class="btn" id="markSeasonBtn" onclick="markSeasonWatched()" title="Mark every episode of this season as watched"><span class="material-symbols-outlined">done_all</span><span id="markSeasonLabel">Mark season watched</span></button><button class="btn" onclick="closeEpisodeBrowser()" aria-label="Close episode list"><span class="material-symbols-outlined">close</span> Close</button></div><div class="eb-body"><div class="eb-season-nav" id="ebSeasonNav"></div><div class="episode-grid" id="episodeGrid"></div></div></div><div class="player-container" id="embeddiv"><div id="playerLoader"><span class="material-symbols-outlined">progress_activity</span></div><div class="player-title-overlay" id="playerTitleOverlay"><span id="ptoTitle"></span><span class="pto-ep" id="ptoEp" style="display:none"></span></div><div class="player-finished-banner" id="player-finished-banner"><p>You have finished watching <span></span></p></div><button class="source-hint" id="sourceHintBtn" onclick="switchSourceHint()" aria-label="Switch video source"><span class="material-symbols-outlined">swap_horiz</span><span id="sourceHintLabel">Not loading? Switch to 2Embed</span></button><div class="auto-next-banner" id="autoNextBanner"><span>Next episode in <b id="autoNextCount">20</b>s</span><button class="btn" onclick="autoNextNow()">Play now</button><button class="btn" style="background:#333" onclick="cancelAutoNext()">Cancel</button></div><div class="player-controls-wrapper" id="playerControlsWrapper"><div class="episode-nav-group" id="episodeNavGroup"><button class="player-ctrl-btn ep-nav" id="prevEpBtn" tabindex="0" onclick="playPrevEpisode()"><span class="material-symbols-outlined">skip_previous</span><span class="player-ctrl-label" id="prevEpLabel">Prev</span></button><button class="player-ctrl-btn ep-nav" id="nextEpBtn" tabindex="0" onclick="playNextEpisode()"><span class="material-symbols-outlined">skip_next</span><span class="player-ctrl-label" id="nextEpLabel">Next</span></button></div><button class="player-ctrl-btn" id="playerEpBtn" tabindex="0" style="display:none" onclick="openEpisodeBrowser(currentItem.tvmazeId)"><span class="material-symbols-outlined">list</span><span class="player-ctrl-label">Episodes</span></button><button class="player-ctrl-btn" tabindex="0" onclick="showMovieDetail(currentItem)"><span class="material-symbols-outlined">info</span><span class="player-ctrl-label">Details</span></button><button class="player-ctrl-btn" tabindex="0" onclick="openSourceSelector()"><span class="material-symbols-outlined">swap_horiz</span><span class="player-ctrl-label">Source</span></button><button class="player-ctrl-btn danger" tabindex="0" onclick="closePlayer()"><span class="material-symbols-outlined">close</span><span class="player-ctrl-label">Close</span></button></div><div class="source-selector-modal" id="sourceSelector"><h4>Select Video Source</h4><div class="source-list"><button class="source-btn active" data-src="vidsrc" onclick="changeSource('vidsrc', event)"><span class="material-symbols-outlined">hd</span><div class="source-info"><span class="source-name">VidSrc</span><span class="source-desc">Primary - High Quality</span></div></button><button class="source-btn" data-src="2embed" onclick="changeSource('2embed', event)"><span class="material-symbols-outlined">videocam</span><div class="source-info"><span class="source-name">2Embed</span><span class="source-desc">Backup - Reliable</span></div></button></div><button class="btn full-width" style="margin-top:5px; background:#333;" onclick="closeSourceSelector()">Cancel</button></div><div id="iframe-holder" style="width:100%;height:100%"></div></div><div class="context-menu" id="contextMenu"><div class="context-item" id="ctxPlay"><span class="material-symbols-outlined">play_circle</span> Play Now</div><div class="context-item" id="ctxDetails"><span class="material-symbols-outlined">info</span> View Details</div><div class="context-item" id="ctxFav"><span class="material-symbols-outlined">favorite</span> Toggle Favorite</div></div><div class="modal-overlay" id="debugPanel" role="dialog" aria-modal="true" aria-label="Debug console"><div class="modal-content" style="max-width: 800px;"><button class="close-btn" onclick="hideDebugPanel()">×</button><div class="modal-header"><h3 class="modal-title">Debug Console</h3></div><div class="modal-body"><div class="debug-grid"><div class="debug-section"><h4>Action Log</h4><div class="debug-logbar"><label class="checkbox-label"><input type="checkbox" id="dbgLogToggle"> Log actions</label><button class="btn" onclick="clearActionLog()">Clear</button></div><div id="dbgLogList" class="debug-loglist"></div></div><div class="debug-section"><h4>Live State</h4><div class="debug-kv"><span class="debug-key">Current item</span><span class="debug-val" id="dbgState">—</span></div><div class="debug-kv"><span class="debug-key">Player</span><span class="debug-val" id="dbgPlayer">closed</span></div><div class="debug-kv"><span class="debug-key">API</span><span class="debug-val" id="dbgApi">online</span></div><div class="debug-kv"><span class="debug-key">Requests</span><span class="debug-val" id="dbgReq">0</span></div></div><div class="debug-section"><h4>ID Overrides</h4><div class="form-group"><label>TVMaze Show ID <small style="color:#8a8aa8; font-weight:400;">(applies to the currently open series)</small></label><div class="search-row"><input type="text" id="dbgTvmazeInput" placeholder="e.g., 431" inputmode="numeric" aria-label="TVMaze show ID"/><button class="btn" onclick="applyDebugTvmazeId()">Apply</button></div></div><div class="form-group"><label>Open Title by IMDb ID</label><div class="search-row"><input type="text" id="dbgImdbInput" placeholder="tt1234567" aria-label="IMDb ID"/><select id="dbgTypeSelect" aria-label="Content type"><option value="movie">Movie</option><option value="series">Series</option></select><button class="btn" onclick="openDebugTitle()">Open</button></div></div></div><div class="debug-section"><h4>Storage Keys</h4><div id="dbgKeys"></div><div class="debug-actions"><button class="btn" onclick="renderDebugKeys()">Refresh keys</button></div></div><div class="debug-section"><h4>Caches</h4><div class="debug-actions"><button class="btn" onclick="clearMetaCache()">Clear meta</button><button class="btn" onclick="clearTrendingCache()">Clear trending</button><button class="btn" onclick="clearTvmazeCache()">Clear TVMaze</button><button class="btn" style="background: #333;" onclick="debugClearOffline()">Clear offline</button></div><div class="debug-meter"><div class="debug-meter-bar" id="dbgOfflineBar"></div></div><div id="dbgOfflineNote" class="debug-val">Offline module unavailable.</div></div></div></div></div></div><div id="cardPreview" class="card-preview" aria-hidden="true"><div class="card-preview-media"><div class="card-preview-media-title"></div></div><div class="card-preview-body"><div class="card-preview-meta"></div><div class="card-preview-desc"></div><div class="card-preview-actions"><button class="btn cm-play" type="button"><span class="material-symbols-outlined">play_arrow</span> Play</button><button class="btn cm-trailer" type="button" title="Watch Trailer"><span class="material-symbols-outlined">movie</span></button><button class="btn cm-details" type="button" title="Details"><span class="material-symbols-outlined">info</span></button></div></div></div><div id="toastContainer"></div><script>
 const KEY = "passwordAuth", HISTORY_KEY = "watchHistory", FAVORITES_KEY = "favoriteMovies", WATCHED_EPISODES_KEY = "watchedEpisodesList", RECENT_SEARCHES_KEY = "recentSearches", WATCHED_MOVIES_KEY = "watchedMoviesList", CONTINUE_KEY = "continueWatchingList";
 const TOS_VERSION = "v8_2026_09_12";
 const HISTORY_LIMIT = 100;
 const AUTH_INACTIVITY_MS = 10 * 60 * 1000;
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-const store = {
-get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } },
-getJSON(k, fb) { try { const v = this.get(k, null); return v === null ? fb : JSON.parse(v); } catch (e) { return fb; } },
-set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { showToast('Storage is full — export a backup, then clear old data.', 'error', 5000); return false; } },
-setJSON(k, v) { return this.set(k, JSON.stringify(v)); }
-};
+const store = window.HARLEY_STORE; // server-backed, encrypted at rest on the API
 function hexToRgbStr(hex) { let h = String(hex || '').replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); if (!/^[0-9a-fA-F]{6}$/.test(h)) return '9, 132, 227'; const n = parseInt(h, 16); return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`; }
 const POSTER_FALLBACK = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='450'><defs><linearGradient id='g' x1='0' y1='0' x2='0.7' y2='1'><stop offset='0' stop-color='#1c1c28'/><stop offset='1' stop-color='#0e0e16'/></linearGradient></defs><rect width='300' height='450' fill='url(#g)'/><rect width='300' height='450' fill='none' stroke='#25253a' stroke-width='1'/></svg>");
 function posterUrl(p) { return (p && typeof p === 'string' && p.startsWith('http')) ? p : POSTER_FALLBACK; }
@@ -1598,7 +1931,7 @@ function parseHash() { const h = location.hash.replace(/^#\/?/, ''); if (!h) ret
 document.addEventListener('mousedown', (e) => {
 if (e.target === e.currentTarget) return;
 if (!e.target.classList || !e.target.classList.contains('modal-overlay')) return;
-const map = { settingsModal: hideSettingsModal, dataModal: hideDataModal, helpModal: hideHelpModal, modal: hideModal, movieDetailModal: hideMovieDetail, yearPickerOverlay: () => closeYearPicker(false), confirmModal: closeConfirmModal, debugPanel: typeof hideDebugPanel === 'function' ? hideDebugPanel : null };
+const map = { accountModal: hideAccountModal, settingsModal: hideSettingsModal, dataModal: hideDataModal, helpModal: hideHelpModal, modal: hideModal, movieDetailModal: hideMovieDetail, yearPickerOverlay: () => closeYearPicker(false), confirmModal: closeConfirmModal, debugPanel: typeof hideDebugPanel === 'function' ? hideDebugPanel : null };
 const close = map[e.target.id];
 if (typeof close === 'function') { e.preventDefault(); close(); }
 });
@@ -1607,27 +1940,22 @@ let lastPointerMoveMark = 0;
 document.addEventListener('pointerdown', markUserActive);
 document.addEventListener('keydown', markUserActive);
 document.addEventListener('pointermove', () => { const now = Date.now(); if (now - lastPointerMoveMark >= 60000) { lastPointerMoveMark = now; markUserActive(); } });
-function clearAuthSession() { try { sessionStorage.removeItem(KEY); sessionStorage.removeItem('lastActiveMs'); } catch (e) {} }
+function clearAuthSession() { try { sessionStorage.removeItem(KEY); sessionStorage.removeItem('lastActiveMs'); } catch (e) {} if (window.HARLEY) window.HARLEY.authed = false; }
 let authWatchTimer = null;
 function startAuthExpiryWatch() {
 if (authWatchTimer) return;
 authWatchTimer = setInterval(() => {
-let authed = false;
-try { authed = !!sessionStorage.getItem(KEY); } catch (e) {}
-if (!authed) return;
+if (!window.HARLEY || !window.HARLEY.authed) return;
 const la = parseInt(sessionStorage.getItem('lastActiveMs') || '0', 10);
 if (la > 0 && (Date.now() - la) > AUTH_INACTIVITY_MS) {
-clearAuthSession();
-document.getElementById('pwdmodal').style.display = 'flex';
-setTimeout(() => document.getElementById('pwdinput').focus(), 300);
-showToast('Session expired — enter password', 'error', 5000);
+window.HARLEY.expireSession();
 }
 }, 60000);
 }
 const API_BASE = "https://v3-cinemeta.strem.io";
 let searchTimeout = null, searchCache = {};
 let currentItem = null;
-let currentSource = localStorage.getItem('defaultSource') || 'vidsrc';
+let currentSource = HARLEY_STORE.get('defaultSource') || 'vidsrc';
 let currentPlayerParams = { s: 1, e: 1 };
 let seriesSeasonData = {};
 let seriesEpMeta = {};
@@ -1645,11 +1973,11 @@ let currentEpisodes = [];
 let currentSeasonMap = null;
 let currentSeasonNum = null;
 let typeFilter = 'all';
-let sortMode = localStorage.getItem('sortMode') || 'recent';
+let sortMode = HARLEY_STORE.get('sortMode') || 'recent';
 let isApiOnline = true;
-let debugMode = localStorage.getItem('debugMode') === 'true';
-let currentViewMode = localStorage.getItem('viewMode') || 'grid';
-let autoNextEnabled = localStorage.getItem('autoNextEnabled') === 'true';
+let debugMode = HARLEY_STORE.get('debugMode') === 'true';
+let currentViewMode = HARLEY_STORE.get('viewMode') || 'grid';
+let autoNextEnabled = HARLEY_STORE.get('autoNextEnabled') === 'true';
 let playerOpen = false;
 let playerLoadTimer = null, autoNextTimer = null, autoNextCountdown = null, controlsHideTimer = null;
 const manifest = {
@@ -1669,26 +1997,26 @@ document.querySelector('#manifestLink').setAttribute('href', URL.createObjectURL
 function showSettingsModal() { document.getElementById("settingsModal").classList.add("active"); }
 function hideSettingsModal() { document.getElementById("settingsModal").classList.remove("active"); }
 function setAccentColor(type, hex, rgb, element) {
-if (type === 'main') { document.documentElement.style.setProperty('--accent', hex); document.documentElement.style.setProperty('--accent-rgb', rgb); localStorage.setItem('accentColor', hex); localStorage.setItem('accentColorRgb', rgb); document.querySelectorAll('#mainColorRow .color-swatch').forEach(s => s.classList.remove('active')); document.getElementById('mainColorCustom').value = hex; rebuildManifest(hex); }
-else { document.documentElement.style.setProperty('--accent-2', hex); document.documentElement.style.setProperty('--accent-2-rgb', rgb); localStorage.setItem('accentColor2', hex); localStorage.setItem('accentColor2Rgb', rgb); document.querySelectorAll('#secColorRow .color-swatch').forEach(s => s.classList.remove('active')); document.getElementById('secColorCustom').value = hex; }
+if (type === 'main') { document.documentElement.style.setProperty('--accent', hex); document.documentElement.style.setProperty('--accent-rgb', rgb); HARLEY_STORE.set('accentColor', hex); HARLEY_STORE.set('accentColorRgb', rgb); document.querySelectorAll('#mainColorRow .color-swatch').forEach(s => s.classList.remove('active')); document.getElementById('mainColorCustom').value = hex; rebuildManifest(hex); }
+else { document.documentElement.style.setProperty('--accent-2', hex); document.documentElement.style.setProperty('--accent-2-rgb', rgb); HARLEY_STORE.set('accentColor2', hex); HARLEY_STORE.set('accentColor2Rgb', rgb); document.querySelectorAll('#secColorRow .color-swatch').forEach(s => s.classList.remove('active')); document.getElementById('secColorCustom').value = hex; }
 if(element) element.classList.add('active');
 showToast('Theme updated', 'success');
 }
-function saveDefaultSource(src) { localStorage.setItem('defaultSource', src); currentSource = src; showToast('Default source updated', 'success'); }
+function saveDefaultSource(src) { HARLEY_STORE.set('defaultSource', src); currentSource = src; showToast('Default source updated', 'success'); }
 function pl_adShieldOn() { return false; }
 function saveAdShieldSetting(val) {
 const on = val !== 'false';
-try { localStorage.setItem('adShield', on ? 'on' : 'off'); } catch (e) {}
+try { HARLEY_STORE.set('adShield', on ? 'on' : 'off'); } catch (e) {}
 showToast(on ? 'Ad Shield enabled — popups and redirects from the player are blocked' : 'Ad Shield disabled — popups and redirects may come back', on ? 'success' : 'error');
 if (playerOpen) renderPlayer();
 }
-function saveDebugSetting(val) { localStorage.setItem('debugMode', val); debugMode = val === 'true'; document.body.classList.toggle('debug-mode', debugMode); showToast('Debug mode updated', 'success'); }
+function saveDebugSetting(val) { HARLEY_STORE.set('debugMode', val); debugMode = val === 'true'; document.body.classList.toggle('debug-mode', debugMode); showToast('Debug mode updated', 'success'); }
 function saveOfflineSetting(v) { const on = v === 'true'; store.set('offlineLibraryEnabled', on ? 'true' : 'false'); showToast(on ? 'Offline Library enabled' : 'Offline Library disabled', 'success'); }
 function saveOfflineCapSetting(v) { let mb = parseInt(v, 10); if (![5, 10, 20].includes(mb)) mb = 10; store.set('offlineCacheCapMB', String(mb)); if (typeof enforceOfflineCap === 'function') { try { enforceOfflineCap(); } catch (e) {} } showToast(`Offline cache limit set to ${mb} MB`, 'success'); }
 function saveRailPref(key, checked) { const p = (typeof getRailPrefs === 'function') ? getRailPrefs() : {}; p[key] = !!checked; if (typeof saveRailPrefs === 'function') saveRailPrefs(p); }
-function saveAutoNextSetting(val) { localStorage.setItem('autoNextEnabled', val); autoNextEnabled = val === 'true'; showToast(autoNextEnabled ? 'Autoplay next episode enabled' : 'Autoplay next episode disabled', 'success'); }
-function getHoverPreviewStyle() { return localStorage.getItem('hoverPreviewStyle') || 'trailer'; }
-function saveHoverPreviewSetting(val) { localStorage.setItem('hoverPreviewStyle', val); showToast('Hover preview updated — reload to see changes on all cards', 'success'); }
+function saveAutoNextSetting(val) { HARLEY_STORE.set('autoNextEnabled', val); autoNextEnabled = val === 'true'; showToast(autoNextEnabled ? 'Autoplay next episode enabled' : 'Autoplay next episode disabled', 'success'); }
+function getHoverPreviewStyle() { return HARLEY_STORE.get('hoverPreviewStyle') || 'trailer'; }
+function saveHoverPreviewSetting(val) { HARLEY_STORE.set('hoverPreviewStyle', val); showToast('Hover preview updated — reload to see changes on all cards', 'success'); }
 function saveNavLayout(v) { store.set('navLayout', v === 'sidebar' ? 'sidebar' : 'top'); applyNavLayout(); showToast(v === 'sidebar' ? 'Sidebar navigation enabled' : 'Top bar navigation enabled', 'success'); }
 function applyNavLayout() { document.body.classList.toggle('nav-sidebar', store.get('navLayout', 'top') === 'sidebar'); }
 function switchSettingsTab(name) {
@@ -1699,9 +2027,9 @@ function clearSearchHistory() { store.set(RECENT_SEARCHES_KEY, '[]'); showToast(
 function askClearSearchHistory() { askConfirm('⚠️ Clear Search History?', 'This will remove all recently searched terms from this device.', 'Yes, Clear', clearSearchHistory); }
 function rgbToHex(rgb) { if (!rgb) return ''; if (rgb.startsWith('#')) return rgb.toLowerCase(); const match = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/); if (!match) return ''; return "#" + match.slice(1).map(x => parseInt(x).toString(16).padStart(2, '0')).join(''); }
 function loadSettings() {
-const savedHex = localStorage.getItem('accentColor'), savedRgb = localStorage.getItem('accentColorRgb');
+const savedHex = HARLEY_STORE.get('accentColor'), savedRgb = HARLEY_STORE.get('accentColorRgb');
 if (savedHex && savedRgb) { document.documentElement.style.setProperty('--accent', savedHex); document.documentElement.style.setProperty('--accent-rgb', savedRgb); document.querySelectorAll('#mainColorRow .color-swatch').forEach(s => { if (rgbToHex(s.style.backgroundColor) === savedHex.toLowerCase()) s.classList.add('active'); else s.classList.remove('active'); }); }
-const savedHex2 = localStorage.getItem('accentColor2') || '#6c5ce7', savedRgb2 = localStorage.getItem('accentColor2Rgb') || '108, 92, 231';
+const savedHex2 = HARLEY_STORE.get('accentColor2') || '#6c5ce7', savedRgb2 = HARLEY_STORE.get('accentColor2Rgb') || '108, 92, 231';
 document.documentElement.style.setProperty('--accent-2', savedHex2); document.documentElement.style.setProperty('--accent-2-rgb', savedRgb2);
 document.querySelectorAll('#secColorRow .color-swatch').forEach(s => { if (rgbToHex(s.style.backgroundColor) === savedHex2.toLowerCase()) s.classList.add('active'); else s.classList.remove('active'); });
 document.getElementById('defaultSourceSelect').value = currentSource;
@@ -1848,43 +2176,13 @@ if (duration > 0) { setTimeout(() => { toast.style.animation = 'toastOut 0.3s ea
 return toast;
 }
 function getTosKey() { return btoa("harley_tos_version"); }
-async function getValidPasswordHash(date) {
-const now = date ? new Date(date) : new Date(); const year = String(now.getFullYear()).slice(-2);
-const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const monthLetter = monthNames[now.getMonth()][0]; const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const dayLetter = dayNames[now.getDay()][0]; const dayOfMonth = now.getDate();
-const finalDayLetter = (dayOfMonth % 2 === 0) ? dayLetter.toUpperCase() : dayLetter.toLowerCase();
-const hour = now.getHours(); const password = `${year}${monthLetter}${finalDayLetter}${hour}${dayOfMonth}`;
-if (!window.crypto || !window.crypto.subtle) return password;
-const encoder = new TextEncoder(); const data = encoder.encode(password);
-const hashBuff = await crypto.subtle.digest("SHA-256", data);
-return Array.from(new Uint8Array(hashBuff)).map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-async function checkPwd() {
-const input = document.getElementById("pwdinput").value.trim(); const error = document.getElementById("pwderror");
-error.textContent = ""; if (!input) { error.textContent = "Password cannot be empty!"; return; }
-try {
-const validHash = await getValidPasswordHash();
-if (!window.crypto || !window.crypto.subtle) { if (input === validHash) { sessionStorage.setItem(KEY, input); document.getElementById("pwdmodal").style.display = "none"; checkDisclaimer(); } else { error.textContent = "Incorrect password!"; } return; }
-const encoder = new TextEncoder(); const data = encoder.encode(input);
-const hashBuff = await crypto.subtle.digest("SHA-256", data);
-const hashedInput = Array.from(new Uint8Array(hashBuff)).map((b) => b.toString(16).padStart(2, "0")).join("");
-if (hashedInput === validHash) { sessionStorage.setItem(KEY, hashedInput); document.getElementById("pwdmodal").style.display = "none"; checkDisclaimer(); } else { error.textContent = "Incorrect password!"; }
-} catch (e) { error.textContent = "Error validating: " + e.message; }
-}
-async function isAuth() {
-const stored = sessionStorage.getItem(KEY); if (!stored) return false;
-const currentHash = await getValidPasswordHash();
-if (stored === currentHash) return true;
-const prevHash = await getValidPasswordHash(new Date(Date.now() - 3600000));
-if (stored === prevHash) {
-try { sessionStorage.setItem(KEY, currentHash); } catch (e) {}
-return true;
-}
-return false;
-}
-function checkDisclaimer() { const acceptedVersion = localStorage.getItem(getTosKey()); if (acceptedVersion !== TOS_VERSION) { const titleEl = document.getElementById('disclaimerTitle'); if (titleEl) titleEl.innerText = acceptedVersion ? "Updated TOS" : "Terms of Service & Disclaimer"; document.getElementById("disclaimerOverlay").classList.add("active"); setTimeout(() => document.querySelector('#disclaimerOverlay .btn.full-width')?.focus(), 300); } }
-function acceptDisclaimer() { localStorage.setItem(getTosKey(), TOS_VERSION); document.getElementById("disclaimerOverlay").classList.remove("active"); tryDeepLink(); }
+/* Client-side password verification has been removed entirely.
+   Authentication happens on the private API server — this file
+   contains no password, no hash and no way to compute one. */
+async function checkPwd() { return window.HARLEY ? window.HARLEY.loginSubmit() : false; }
+async function isAuth() { return !!(window.HARLEY && window.HARLEY.authed); }
+function checkDisclaimer() { const acceptedVersion = HARLEY_STORE.get(getTosKey()); if (acceptedVersion !== TOS_VERSION) { const titleEl = document.getElementById('disclaimerTitle'); if (titleEl) titleEl.innerText = acceptedVersion ? "Updated TOS" : "Terms of Service & Disclaimer"; document.getElementById("disclaimerOverlay").classList.add("active"); setTimeout(() => document.querySelector('#disclaimerOverlay .btn.full-width')?.focus(), 300); } }
+function acceptDisclaimer() { HARLEY_STORE.set(getTosKey(), TOS_VERSION); document.getElementById("disclaimerOverlay").classList.remove("active"); tryDeepLink(); }
 function showHelpModal() { document.getElementById("helpModal").classList.add("active"); }
 function hideHelpModal() { document.getElementById("helpModal").classList.remove("active"); }
 function showShortcutsModal() { document.getElementById("shortcutsModal").classList.add("active"); }
@@ -2434,7 +2732,7 @@ seSync();
 function tryDeepLink() {
 const link = parseHash();
 if (!link) return;
-if (localStorage.getItem(getTosKey()) !== TOS_VERSION) return;
+if (HARLEY_STORE.get(getTosKey()) !== TOS_VERSION) return;
 showMovieDetail({ imdbId: link.imdbId, type: link.type, title: 'Loading…', year: '', poster: '' });
 }
 function renderDetail(item) {
@@ -2646,7 +2944,7 @@ if (!item) return;
 playerOpen = true;
 currentItem = item;
 currentPlayerParams = { s: pl_posInt(s), e: pl_posInt(e) };
-const savedSource = localStorage.getItem('defaultSource');
+const savedSource = HARLEY_STORE.get('defaultSource');
 currentSource = (savedSource === 'vidsrc' || savedSource === '2embed') ? savedSource : 'vidsrc';
 seriesSeasonData = {};
 seriesEpMeta = {};
@@ -3317,14 +3615,8 @@ const sortSelect = document.getElementById('sortSelect'); if (sortSelect) sortSe
 document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
 document.getElementById(`view-${currentViewMode}-btn`)?.classList.add('active');
 buildHome();
-let skipLogin = false;
-try {
-const stored = sessionStorage.getItem(KEY);
-const lastActive = parseInt(sessionStorage.getItem('lastActiveMs') || '0', 10);
-if (stored && lastActive > 0 && (Date.now() - lastActive) < AUTH_INACTIVITY_MS) {
-if (await isAuth()) { skipLogin = true; markUserActive(); }
-}
-} catch (e) { skipLogin = false; }
+let skipLogin = !!(window.HARLEY && window.HARLEY.authed);
+if (skipLogin) markUserActive();
 if (skipLogin) {
 document.getElementById("pwdmodal").style.display = "none";
 checkDisclaimer();
@@ -3615,13 +3907,13 @@ function setActionLogging(on) {
 const want = !!on;
 if (want) {
 actionLogEnabled = true;
-try { localStorage.setItem('debugLogActions', 'true'); } catch (e) { console.warn('debug: could not persist action-log flag', e); }
+try { HARLEY_STORE.set('debugLogActions', 'true'); } catch (e) { console.warn('debug: could not persist action-log flag', e); }
 logAction('debug', 'action logging on');
 showToast('Action logging on.', 'success');
 } else {
 if (actionLogEnabled) logAction('debug', 'action logging off');
 actionLogEnabled = false;
-try { localStorage.setItem('debugLogActions', 'false'); } catch (e) { console.warn('debug: could not persist action-log flag', e); }
+try { HARLEY_STORE.set('debugLogActions', 'false'); } catch (e) { console.warn('debug: could not persist action-log flag', e); }
 showToast('Action logging off — the log is kept until you clear it.', 'info');
 }
 debugSyncLogToggle();
@@ -3800,7 +4092,7 @@ function debugKeyLabel(key) {
 const hit = DEBUG_STORAGE_KEYS.find(k => k[0] === key);
 return hit ? hit[1] : key;
 }
-function debugStorageRemove(key) { try { localStorage.removeItem(key); return true; } catch (e) { return false; } }
+function debugStorageRemove(key) { try { HARLEY_STORE.remove(key); return true; } catch (e) { return false; } }
 function renderDebugKeys() {
 const c = document.getElementById('dbgKeys');
 if (!c) return;
@@ -4280,4 +4572,299 @@ if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
 });
 }
 }
-</script></body></html>
+</script>
+<style>
+/* ---- Account modal (added by the private-API build) ---- */
+.acct-section { border: 1px solid var(--line); border-radius: var(--radius-m); padding: 14px 16px; margin-bottom: 14px; background: var(--surface-2); }
+.acct-section > h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-2-bright); margin: 0 0 10px; display: flex; align-items: center; gap: 6px; }
+.acct-section > h4 .material-symbols-outlined { font-size: 15px; color: var(--accent-2); }
+.acct-kv { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; padding: 4px 0; color: var(--text-mute); }
+.acct-kv b { color: var(--text-hi); font-weight: 600; }
+.acct-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; flex-wrap: wrap; }
+.acct-row:last-child { border-bottom: none; }
+.acct-dev-label { color: var(--text-hi); font-weight: 600; font-size: 13px; }
+.acct-dev-meta { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+.acct-pill { font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(var(--accent-2-rgb), 0.16); color: var(--accent-2-bright); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.acct-pill.ok { background: rgba(47, 191, 143, 0.15); color: var(--ok); }
+.acct-pill.warn { background: rgba(240, 180, 41, 0.15); color: var(--warn); }
+.acct-pill.danger { background: rgba(229, 72, 77, 0.15); color: var(--danger); }
+.acct-code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 14px; color: var(--warn); letter-spacing: 0.04em; user-select: all; word-break: break-all; }
+.acct-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.acct-actions .btn { padding: 6px 12px; font-size: 12px; }
+.acct-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .acct-grid2 { grid-template-columns: 1fr; } }
+.acct-msg { font-size: 12px; margin-top: 8px; min-height: 15px; }
+.acct-msg.err { color: var(--danger); }
+.acct-msg.ok { color: var(--ok); }
+.acct-muted { color: var(--text-faint); font-size: 12px; line-height: 1.55; }
+.login-links { margin-top: 12px; text-align: center; font-size: 12px; }
+.login-links a { color: var(--accent-2-bright); text-decoration: none; border-bottom: 1px dashed rgba(var(--accent-2-rgb), 0.5); cursor: pointer; }
+.login-links a:hover { border-bottom-color: var(--accent-2); }
+#accountModal .modal-body { max-height: 70vh; }
+</style>
+<div class="modal-overlay" id="accountModal" role="dialog" aria-modal="true" aria-label="Account">
+  <div class="modal-content" style="max-width: 620px;">
+    <button class="close-btn" onclick="hideAccountModal()" aria-label="Close account modal">&#215;</button>
+    <div class="modal-header"><div class="modal-title">Account</div></div>
+    <div class="modal-body" id="accountBody"><p class="acct-muted">Loading…</p></div>
+  </div>
+</div>
+<script>
+/* ============================================================
+   ACCOUNT MODAL — profile, password, trusted devices, invites,
+   admin user management and logout. All data via the private API.
+   ============================================================ */
+(function () {
+  "use strict";
+  var A = { devices: null, invites: null, admin: null };
+  window.HARLEY_ACCOUNT = A;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+  function api(path, opts) { return window.HARLEY.api(path, opts); }
+
+  function fmtRel(iso) {
+    var t = new Date(iso).getTime();
+    if (!isFinite(t)) return "unknown";
+    var s = Math.max(0, Date.now() - t) / 1000;
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.floor(s / 60) + " min ago";
+    if (s < 86400) return Math.floor(s / 3600) + " h ago";
+    if (s < 2592000) return Math.floor(s / 86400) + " d ago";
+    return new Date(t).toLocaleDateString();
+  }
+  function fmtDate(iso) {
+    var t = new Date(iso);
+    return isFinite(t.getTime()) ? t.toLocaleDateString() : "—";
+  }
+  function fmtUntil(iso) {
+    var t = new Date(iso).getTime();
+    if (!isFinite(t)) return "unknown";
+    var s = (t - Date.now()) / 1000;
+    if (s <= 0) return "expired";
+    if (s < 3600) return "in " + Math.ceil(s / 60) + " min";
+    if (s < 86400) return "in " + Math.ceil(s / 3600) + " h";
+    return "in " + Math.ceil(s / 86400) + " d";
+  }
+
+  window.showAccountModal = function () {
+    $("accountModal").classList.add("active");
+    render();
+  };
+  window.hideAccountModal = function () {
+    $("accountModal").classList.remove("active");
+  };
+
+  function handleAuthFail(e) {
+    if (e && e.status === 401 && window.HARLEY) {
+      hideAccountModal();
+      window.HARLEY.expireSession();
+      return true;
+    }
+    return false;
+  }
+
+  function render() {
+    var body = $("accountBody");
+    var u = window.HARLEY.user;
+    if (!u) { body.innerHTML = '<p class="acct-muted">Not signed in.</p>'; return; }
+    var html = "";
+
+    /* ---- profile ---- */
+    html += '<div class="acct-section"><h4><span class="material-symbols-outlined">person</span> Profile</h4>';
+    html += '<div class="acct-kv"><span>Username</span><b>' + esc(u.username) + '</b></div>';
+    html += '<div class="acct-kv"><span>Role</span><span class="acct-pill' + (u.role === "ADMIN" ? "" : " ok") + '">' + esc(u.role) + '</span></div>';
+    html += '<div class="acct-kv"><span>Member since</span><b>' + fmtDate(u.createdAt) + '</b></div>';
+    html += '<div class="acct-kv"><span>Discord linked</span><b>' + (u.discordLinked ? "Yes" : "No") + '</b></div>';
+    html += '</div>';
+
+    /* ---- change password ---- */
+    html += '<div class="acct-section"><h4><span class="material-symbols-outlined">key</span> Change password</h4>';
+    html += '<div class="acct-grid2">';
+    html += '<div><label for="acctCurPw">Current password <small>(empty if none)</small></label><input type="password" id="acctCurPw" autocomplete="current-password"/></div>';
+    html += '<div><label for="acctNewPw">New password</label><input type="password" id="acctNewPw" placeholder="8+ chars, one digit" autocomplete="new-password"/></div>';
+    html += '</div>';
+    html += '<div class="acct-actions" style="margin-top:10px;"><button class="btn" onclick="HARLEY_ACCOUNT.changePassword()">Update password</button></div>';
+    html += '<p class="acct-msg" id="acctPwMsg"></p>';
+    html += '</div>';
+
+    /* ---- devices ---- */
+    html += '<div class="acct-section"><h4><span class="material-symbols-outlined">devices</span> Trusted devices</h4><div id="acctDevices"><p class="acct-muted">Loading…</p></div></div>';
+
+    /* ---- invites ---- */
+    html += '<div class="acct-section"><h4><span class="material-symbols-outlined">confirmation_number</span> Invites</h4>';
+    html += '<div class="acct-kv"><span>Your invite quota</span><b id="acctInviteQuota">…</b></div>';
+    html += '<div class="acct-actions" style="margin:8px 0 4px;"><button class="btn" onclick="HARLEY_ACCOUNT.createInvite()">Generate invite code</button></div>';
+    html += '<p class="acct-muted" style="margin-bottom:6px;">Single-use codes, valid for 7 days. Share them only with people you trust — you vouch for whoever you invite.</p>';
+    html += '<div id="acctInvites"><p class="acct-muted">Loading…</p></div>';
+    html += '</div>';
+
+    /* ---- admin ---- */
+    if (u.role === "ADMIN") {
+      html += '<div class="acct-section"><h4><span class="material-symbols-outlined">admin_panel_settings</span> Members (admin)</h4>';
+      html += '<div id="acctAdmin"><p class="acct-muted">Loading…</p></div></div>';
+    }
+
+    /* ---- logout ---- */
+    html += '<div class="acct-section"><h4><span class="material-symbols-outlined">logout</span> Session</h4>';
+    html += '<div class="acct-actions">';
+    html += '<button class="btn ghost" onclick="HARLEY.logoutAndLeave(\'device\')">Log out this device</button>';
+    html += '<button class="btn danger" onclick="HARLEY.logoutAndLeave(\'everywhere\')">Log out everywhere</button>';
+    html += '</div></div>';
+
+    body.innerHTML = html;
+    loadDevices();
+    loadInvites();
+    if (u.role === "ADMIN") loadAdmin();
+  }
+
+  /* ---- devices ---- */
+  function loadDevices() {
+    api("/api/devices").then(function (d) {
+      A.devices = d.devices;
+      var el = $("acctDevices");
+      if (!el) return;
+      if (!d.devices.length) { el.innerHTML = '<p class="acct-muted">No active devices.</p>'; return; }
+      el.innerHTML = d.devices.map(function (s) {
+        var row = '<div class="acct-row"><div><div class="acct-dev-label">' + esc(s.label) + '</div>';
+        row += '<div class="acct-dev-meta">first seen ' + fmtRel(s.createdAt) + ' · active ' + fmtRel(s.lastSeenAt) + '</div></div>';
+        row += '<div class="acct-actions">' + (s.current
+          ? '<span class="acct-pill ok">This device</span>'
+          : '<button class="btn ghost" onclick="HARLEY_ACCOUNT.revokeDevice(\'' + esc(s.id) + '\')">Revoke</button>') + '</div></div>';
+        return row;
+      }).join("");
+    }).catch(function (e) {
+      if (!handleAuthFail(e)) {
+        var el = $("acctDevices");
+        if (el) el.innerHTML = '<p class="acct-muted">Could not load devices.</p>';
+      }
+    });
+  }
+  A.revokeDevice = function (id) {
+    api("/api/devices/" + encodeURIComponent(id), { method: "DELETE" }).then(function () {
+      if (window.showToast) showToast("Device revoked", "success");
+      loadDevices();
+    }).catch(function (e) {
+      if (!handleAuthFail(e) && window.showToast) showToast(e.message || "Could not revoke device", "error");
+    });
+  };
+
+  /* ---- invites ---- */
+  function loadInvites() {
+    api("/api/invites").then(function (d) {
+      A.invites = d;
+      var q = $("acctInviteQuota");
+      if (q) q.textContent = d.open + " open / " + d.quota + " total";
+      var el = $("acctInvites");
+      if (!el) return;
+      if (!d.invites.length) { el.innerHTML = '<p class="acct-muted">No invites yet.</p>'; return; }
+      el.innerHTML = d.invites.map(function (inv) {
+        var row = '<div class="acct-row"><div style="min-width:0;flex:1;">';
+        if (inv.open) {
+          row += '<div class="acct-code" onclick="HARLEY_ACCOUNT.copyInvite(\'' + esc(inv.code) + '\')" title="Click to copy the code" style="cursor:pointer;">' + esc(inv.code) + '</div>';
+          row += '<div class="acct-dev-meta">expires ' + fmtUntil(inv.expiresAt) + '</div>';
+        } else {
+          row += '<div class="acct-dev-label" style="color:var(--text-faint);">' + (inv.usedAt ? "Used " + fmtRel(inv.usedAt) : "Expired") + '</div>';
+        }
+        row += '</div><div class="acct-actions">';
+        if (inv.open) {
+          row += '<span class="acct-pill warn">Open</span>';
+          row += '<button class="btn ghost" onclick="HARLEY_ACCOUNT.copyInviteLink(\'' + esc(inv.code) + '\')">Copy link</button>';
+          row += '<button class="btn ghost" onclick="HARLEY_ACCOUNT.revokeInvite(\'' + esc(inv.id) + '\')">Revoke</button>';
+        } else {
+          row += '<span class="acct-pill">Used</span>';
+        }
+        row += '</div></div>';
+        return row;
+      }).join("");
+    }).catch(function (e) {
+      if (!handleAuthFail(e)) {
+        var el = $("acctInvites");
+        if (el) el.innerHTML = '<p class="acct-muted">Could not load invites.</p>';
+      }
+    });
+  }
+  A.createInvite = function () {
+    api("/api/invites", { method: "POST" }).then(function () {
+      if (window.showToast) showToast("Invite code created", "success");
+      loadInvites();
+    }).catch(function (e) {
+      if (!handleAuthFail(e) && window.showToast) showToast(e.message || "Could not create invite", "error");
+    });
+  };
+  A.revokeInvite = function (id) {
+    api("/api/invites/" + encodeURIComponent(id), { method: "DELETE" }).then(function () {
+      if (window.showToast) showToast("Invite revoked", "success");
+      loadInvites();
+    }).catch(function (e) {
+      if (!handleAuthFail(e) && window.showToast) showToast(e.message || "Could not revoke invite", "error");
+    });
+  };
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { if (window.showToast) showToast("Copied to clipboard", "success"); });
+    } else if (window.copyToClipboard) {
+      window.copyToClipboard(text);
+    }
+  }
+  A.copyInvite = function (code) { copyText(code); };
+  A.copyInviteLink = function (code) {
+    copyText(location.origin + location.pathname + "?invite=" + encodeURIComponent(code));
+  };
+
+  /* ---- change password ---- */
+  A.changePassword = function () {
+    var cur = ($("acctCurPw") || {}).value || "";
+    var next = ($("acctNewPw") || {}).value || "";
+    var msg = $("acctPwMsg");
+    if (msg) { msg.textContent = ""; msg.className = "acct-msg"; }
+    if (!next) { if (msg) { msg.textContent = "Enter a new password."; msg.className = "acct-msg err"; } return; }
+    api("/api/auth/password", { method: "POST", body: { current: cur, next: next } }).then(function () {
+      if (msg) { msg.textContent = "Password updated."; msg.className = "acct-msg ok"; }
+      $("acctCurPw").value = ""; $("acctNewPw").value = "";
+      if (window.showToast) showToast("Password updated", "success");
+    }).catch(function (e) {
+      if (handleAuthFail(e)) return;
+      if (msg) { msg.textContent = e.message || "Could not update password."; msg.className = "acct-msg err"; }
+    });
+  };
+
+  /* ---- admin ---- */
+  function loadAdmin() {
+    api("/api/admin/users").then(function (d) {
+      A.admin = d.users;
+      var el = $("acctAdmin");
+      if (!el) return;
+      el.innerHTML = d.users.map(function (u) {
+        var row = '<div class="acct-row"><div style="min-width:0;flex:1;">';
+        row += '<div class="acct-dev-label">' + esc(u.username) + ' ' + (u.role === "ADMIN" ? '<span class="acct-pill">Admin</span>' : "") + (u.disabled ? ' <span class="acct-pill danger">Disabled</span>' : "") + (u.discordLinked ? ' <span class="acct-pill ok">Discord</span>' : "") + '</div>';
+        row += '<div class="acct-dev-meta">joined ' + fmtDate(u.createdAt) + ' · ' + u.sessions + ' device(s) · invited ' + u.invitees + ' member(s) · quota ' + u.inviteQuota + '</div>';
+        row += '</div><div class="acct-actions">';
+        row += '<button class="btn ghost" onclick="HARLEY_ACCOUNT.adminPatch(\'' + esc(u.id) + '\',' + (u.disabled ? 'false' : 'true') + ',null,null)">' + (u.disabled ? "Enable" : "Disable") + '</button>';
+        row += '<button class="btn ghost" onclick="HARLEY_ACCOUNT.adminPatch(\'' + esc(u.id) + '\',null,\'' + (u.role === "ADMIN" ? "USER" : "ADMIN") + '\',null)">' + (u.role === "ADMIN" ? "Demote" : "Promote") + '</button>';
+        row += '<button class="btn ghost" onclick="HARLEY_ACCOUNT.adminPatch(\'' + esc(u.id) + '\',null,null,5)">+5 invites</button>';
+        row += '</div></div>';
+        return row;
+      }).join("");
+    }).catch(function (e) {
+      if (!handleAuthFail(e)) {
+        var el = $("acctAdmin");
+        if (el) el.innerHTML = '<p class="acct-muted">Could not load members.</p>';
+      }
+    });
+  }
+  A.adminPatch = function (id, disabled, role, quota) {
+    var body = {};
+    if (disabled !== null) body.disabled = disabled;
+    if (role !== null) body.role = role;
+    if (quota !== null) body.inviteQuota = quota;
+    api("/api/admin/users/" + encodeURIComponent(id), { method: "PATCH", body: body }).then(function () {
+      if (window.showToast) showToast("Member updated", "success");
+      loadAdmin();
+    }).catch(function (e) {
+      if (!handleAuthFail(e) && window.showToast) showToast(e.message || "Update failed", "error");
+    });
+  };
+})();
+</script>
+</body></html>
